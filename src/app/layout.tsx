@@ -50,6 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
+  verification: {
+    google: "aZUedGWqGm0S_dkRbGe_j72e1hhwHzw3WsEvqRWz5J4",
+  },
 };
 
 export const viewport: Viewport = {
