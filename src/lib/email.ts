@@ -97,6 +97,8 @@ export const serviceLabels: Record<string, string> = {
   website: "Website",
   app: "App or software",
   branding: "Branding",
+  growth: "SEO & social media",
+  hosting: "Hosting & support",
   seo: "SEO & Google Maps",
   social: "Social media & ads",
   unsure: "Not sure yet",
@@ -105,7 +107,8 @@ export const serviceLabels: Record<string, string> = {
 /** Tells the team about a new enquiry. Reply-To is the sender, so "Reply" in your inbox answers them. */
 export async function sendContactNotification(m: ContactEmail): Promise<boolean> {
   const services = m.services.map((s) => serviceLabels[s] ?? s).join(", ");
-  const waLink = `https://wa.me/${m.phone.replace(/\D/g, "")}`;
+  const waDigits = m.phone.replace(/\D/g, "");
+  const waLink = waDigits ? `https://wa.me/${waDigits}` : null;
   const html = layout(
     `New enquiry from ${m.name}`,
     rows([
@@ -116,12 +119,14 @@ export async function sendContactNotification(m: ContactEmail): Promise<boolean>
       ["Needs", services],
       ["Message", m.message],
     ]) +
-      `<p style="margin:20px 0 0"><a href="${escapeHtml(waLink)}" style="display:inline-block;background:#2f5fa7;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:10px">Reply on WhatsApp</a></p>`,
+      (waLink
+        ? `<p style="margin:20px 0 0"><a href="${escapeHtml(waLink)}" style="display:inline-block;background:#2f5fa7;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:10px">Reply on WhatsApp</a></p>`
+        : ""),
   );
   const text = [
     `New enquiry from ${m.name}`,
     m.business ? `Business: ${m.business}` : "",
-    `Phone / WhatsApp: ${m.phone}`,
+    m.phone ? `Phone / WhatsApp: ${m.phone}` : "",
     m.email ? `Email: ${m.email}` : "",
     services ? `Needs: ${services}` : "",
     m.message ? `\n${m.message}` : "",

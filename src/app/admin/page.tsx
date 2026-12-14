@@ -233,9 +233,11 @@ function MessageCard({ m }: { m: Message }) {
         <span style={{ marginLeft: "auto", fontSize: "13px", color: "#4a5068" }}>{fmt(m.createdAt)}</span>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 16px", fontSize: "15px" }}>
-        <a href={wa} target="_blank" rel="noopener">
-          WhatsApp {m.phone}
-        </a>
+        {m.phone ? (
+          <a href={wa} target="_blank" rel="noopener">
+            WhatsApp {m.phone}
+          </a>
+        ) : null}
         {m.email ? <a href={`mailto:${m.email}`}>{m.email}</a> : null}
       </div>
       {m.services.length ? (
