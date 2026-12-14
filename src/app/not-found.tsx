@@ -1,83 +1,43 @@
 import Link from "next/link";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteNav } from "@/components/site-nav";
+import "./eternal.css";
 
 export default function NotFound() {
   return (
-    <div style={{ background: "#f5efe6", color: "#041846", fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
-      <SiteNav />
-      <main
-        style={{
-          maxWidth: "720px",
-          margin: "0 auto",
-          padding: "96px 24px",
-          boxSizing: "border-box",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          gap: "18px",
-        }}
-      >
-        <p
-          style={{
-            margin: 0,
-            fontFamily: "var(--font-montserrat), sans-serif",
-            fontSize: "12px",
-            fontWeight: 600,
-            letterSpacing: "0.16em",
-            textTransform: "uppercase",
-            color: "#c8102e",
-          }}
-        >
-          404
-        </p>
+    <div className="sv-root" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      <header style={{ padding: "16px clamp(16px, 3vw, 40px) 0" }}>
+        <Link href="/" aria-label="Shasvada home" style={{ display: "inline-flex", padding: "14px 0" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo */}
+          <img src="/brand/lockup-silver.svg" alt="Shasvada Infotech" width={104} height={26} />
+        </Link>
+      </header>
+      <main className="sv-wrap" style={{ flex: "1 1 auto", width: "100%", padding: "96px clamp(20px, 3vw, 40px)" }}>
+        <p className="sv-kicker">404 — NOT FOUND</p>
         <h1
+          className="sv-display"
           style={{
-            margin: 0,
-            fontFamily: "var(--font-montserrat), sans-serif",
-            fontSize: "clamp(32px, 4vw, 48px)",
-            lineHeight: 1.1,
-            fontWeight: 600,
+            margin: "28px 0 0",
+            fontSize: "clamp(44px, 8vw, 120px)",
+            lineHeight: 0.92,
+            textTransform: "uppercase",
+            fontWeight: 250,
           }}
         >
-          We couldn&apos;t find that page.
+          This page
+          <br />
+          <span style={{ fontWeight: 800 }}>has moved on.</span>
         </h1>
-        <p style={{ margin: 0, fontSize: "17px", lineHeight: "28px", color: "#4a5068" }}>
-          It may have moved. Head back home, or tell us what you were looking for.
+        <p style={{ margin: "32px 0 0", maxWidth: "32em", fontSize: "18px", color: "var(--mist)" }}>
+          Everything now lives on one page: our services, our work and how to reach us.
         </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-          <Link
-            href="/"
-            className="sv-btn"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              minHeight: "52px",
-              padding: "0 24px",
-              borderRadius: "12px",
-              background: "#c8102e",
-              color: "#ffffff",
-              fontWeight: 600,
-              textDecoration: "none",
-            }}
-          >
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 28px", marginTop: "36px" }}>
+          <Link href="/" className="sv-btn">
             Go to the home page
           </Link>
-          <Link
-            href="/contact"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              minHeight: "52px",
-              padding: "0 8px",
-              fontWeight: 600,
-            }}
-          >
+          <Link href="/#contact" className="sv-link">
             Contact us
           </Link>
         </div>
       </main>
-      <SiteFooter />
     </div>
   );
 }

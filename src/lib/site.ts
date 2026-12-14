@@ -39,9 +39,9 @@ export const site = {
   social: {
     facebook: clean(process.env.NEXT_PUBLIC_FACEBOOK_URL),
     instagram: clean(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
-    tiktok: clean(process.env.NEXT_PUBLIC_TIKTOK_URL),
+    tiktok: clean(process.env.NEXT_PUBLIC_TIKTOK_URL) ?? "https://www.tiktok.com/@shasvadainfotech",
     youtube: clean(process.env.NEXT_PUBLIC_YOUTUBE_URL),
   },
 } as const;
 
-export type NavKey = "home" | "services" | "work" | "contact";
+

@@ -13,6 +13,16 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // postgres.js is a Node-only driver; keep it out of the server bundle.
   serverExternalPackages: ["postgres"],
+  // The site is one page now; old page URLs go to the matching section.
+  async redirects() {
+    return [
+      { source: "/services", destination: "/#services", permanent: true },
+      { source: "/work", destination: "/#work", permanent: true },
+      { source: "/work/:path*", destination: "/#work", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+      { source: "/book", destination: "/#book", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
