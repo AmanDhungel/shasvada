@@ -2940,20 +2940,100 @@ li.is-on .sv-svc-arrow {
   cursor: pointer;
 }
 @media (max-width: 760px) {
+  /* Phones: a compact dock that keeps out of the way of the page. */
   .sv-dock {
     right: 12px;
     bottom: 12px;
+    gap: 8px;
+  }
+  .sv-dock-row {
+    gap: 8px;
   }
   .sv-dock-wa {
-    padding: 0 16px;
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .sv-dock-wa .sv-m-only {
+    display: none;
+  }
+  .sv-dock-bot {
+    width: 44px;
+    height: 44px;
+  }
+  .sv-dock-bot svg[viewBox="0 0 64 64"] {
+    width: 30px;
+    height: 30px;
+  }
+  .sv-dock-badge {
+    top: -5px;
+    right: -5px;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+  .sv-teaser {
+    max-width: 200px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .sv-teaser span {
+    margin-top: 6px;
+    padding: 2px 8px;
+    font-size: 10px;
   }
   .sv-chat {
-    width: calc(100vw - 24px);
+    width: min(340px, calc(100vw - 24px));
+  }
+  .sv-chat header {
+    gap: 10px;
+    padding: 8px 8px 8px 12px;
+  }
+  .sv-chat .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .sv-chat .avatar svg {
+    width: 26px;
+    height: 26px;
+  }
+  .sv-chat .who b {
+    font-size: 15px;
+  }
+  .sv-chat .sv-iconbtn {
+    width: 36px;
+    height: 36px;
   }
   .sv-chat-log {
-    height: min(52vh, 360px);
+    height: min(32vh, 260px);
+    padding: 12px;
+    gap: 8px;
+  }
+  .sv-msg p {
+    max-width: 88%;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .sv-msg .acts a,
+  .sv-chat .sv-chips button {
+    min-height: 32px;
+    font-size: 12px;
+  }
+  .sv-chat .sv-chips {
+    padding: 8px 12px 2px;
+  }
+  .sv-chat form {
+    padding: 8px 8px 10px 12px;
   }
   .sv-chat input {
-    font-size: 16px;
+    height: 40px;
+    font-size: 16px; /* 16px stops iOS zooming in on focus */
+  }
+  .sv-chat form button {
+    width: 40px;
+    height: 40px;
   }
 }
