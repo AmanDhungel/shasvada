@@ -15,11 +15,28 @@ const noop = () => () => {};
 const todayKey = () => iso(new Date());
 const serverToday = () => null;
 
-/** Public booking page for the Cal.com event (cal.com for the cloud, or a self-hosted origin). */
+/**
+ * Public booking page for the Cal.com event, opened on the chosen day. The link may be
+ * a full URL ("https://cal.com/team/30min") or just the path ("team/30min"), in which
+ * case it goes on cal.com, or on a self-hosted origin when one is set.
+ */
 function calUrl(day: Date): string | null {
-  if (!site.calLink) return null;
-  const origin = site.calOrigin === "https://app.cal.com" ? "https://cal.com" : site.calOrigin;
-  return `${origin.replace(/\/$/, "")}/${site.calLink.replace(/^\//, "")}?date=${iso(day)}&month=${iso(day).slice(0, 7)}`;
+  const link = site.calLink?.trim();
+  if (!link) return null;
+  let url: URL;
+  try {
+    if (/^https?:\/\//i.test(link)) {
+      url = new URL(link);
+    } else {
+      const origin = site.calOrigin === "https://app.cal.com" ? "https://cal.com" : site.calOrigin;
+      url = new URL(link.replace(/^\/+/, ""), `${origin.replace(/\/$/, "")}/`);
+    }
+  } catch {
+    return null;
+  }
+  url.searchParams.set("date", iso(day));
+  url.searchParams.set("month", iso(day).slice(0, 7));
+  return url.toString();
 }
 
 /**

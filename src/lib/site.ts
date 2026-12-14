@@ -33,7 +33,7 @@ export const site = {
   email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   /** e.g. "Sunday to Friday, 10 AM to 6 PM" (optional). */
   officeHours: clean(process.env.NEXT_PUBLIC_OFFICE_HOURS),
-  /** Cal.com event link, e.g. "shasvada/free-consultation" (optional until set up). */
+  /** Cal.com event: a full URL ("https://cal.com/team/30min") or a path ("team/30min"). Optional. */
   calLink: clean(process.env.NEXT_PUBLIC_CALCOM_LINK),
   calOrigin: clean(process.env.NEXT_PUBLIC_CALCOM_ORIGIN) ?? "https://app.cal.com",
   social: {

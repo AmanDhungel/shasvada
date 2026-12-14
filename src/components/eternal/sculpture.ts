@@ -9,7 +9,7 @@ import * as THREE from "three";
  *  - Mast, champagne, rising from the crossing to the tallest crown peak.
  *  - Three crowns cut at 45°: brushed silver in front, dark reflective metal
  *    (90%) and champagne (80%) behind, stepped in depth.
- *  - Idle: slow sway of 29° each way over 42 s, never a full spin.
+ *  - Idle: a slow full turn every 32 s; drag to spin it, with momentum; tilts toward the cursor.
  *  - Scroll: over the first screen the crowns step apart and rise, and the
  *    band tips 52° into a plinth.
  *  - Mobile: lighter mesh, pixel ratio 1.5. Reduced motion: holds the
@@ -26,8 +26,9 @@ export type SculptureOptions = {
 const DEG = Math.PI / 180;
 const POSE_Y = 30 * DEG;
 const POSE_X = 6 * DEG;
-const SWAY = 29 * DEG;
-const SWAY_PERIOD = 42;
+/** One full turn every SPIN_PERIOD seconds; drag adds to it and coasts back. */
+const SPIN_PERIOD = 32;
+const TILT = 7 * DEG;
 const BAND_Y = -1.3;
 
 /* ── geometry ─────────────────────────────────────────────────────────── */
@@ -317,36 +318,112 @@ export function mountSculpture(el: HTMLElement, options: SculptureOptions = {}):
     scroll = scrollTarget;
   }
 
+  /* Drag to spin (mouse, pen or touch) and a slight tilt toward the cursor. The stage
+     itself ignores the pointer so it never blocks the headline it overlaps; drags are
+     picked up on the window when they start inside the stage, away from links and fields. */
+  const spinSpeed = reduce ? 0 : (Math.PI * 2) / SPIN_PERIOD;
+  let angle = POSE_Y;
+  let fling = 0; // extra rad/s from a drag, decaying back to the idle spin
+  let dragging = false;
+  let dragX = 0;
+  let dragT = 0;
+  let tiltTarget = 0;
+  let tilt = 0;
+  const interactive = "a,button,input,textarea,select,label,[role='button']";
+  const inside = (e: PointerEvent) => {
+    const r = el.getBoundingClientRect();
+    return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  };
+  const grabbable = (e: PointerEvent) =>
+    inside(e) && !(e.target instanceof Element && e.target.closest(interactive));
+  const setCursor = (c: string) => {
+    document.documentElement.style.cursor = c;
+  };
+  const onDown = (e: PointerEvent) => {
+    if (e.button !== 0 || !grabbable(e)) return;
+    dragging = true;
+    dragX = e.clientX;
+    dragT = performance.now();
+    fling = 0;
+    if (e.pointerType === "mouse") e.preventDefault(); // no text selection while dragging
+    setCursor("grabbing");
+    schedule();
+  };
+  const onMove = (e: PointerEvent) => {
+    if (dragging) {
+      const now = performance.now();
+      const step = (e.clientX - dragX) * 0.009;
+      angle += step;
+      const dt = Math.max((now - dragT) / 1000, 1 / 240);
+      fling = fling * 0.5 + (step / dt) * 0.5;
+      dragX = e.clientX;
+      dragT = now;
+      schedule();
+      return;
+    }
+    if (e.pointerType !== "mouse") return;
+    const r = el.getBoundingClientRect();
+    tiltTarget = reduce ? 0 : Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+    setCursor(grabbable(e) ? "grab" : "");
+  };
+  const onUp = () => {
+    if (!dragging) return;
+    dragging = false;
+    if (performance.now() - dragT > 90) fling = 0; // held still before letting go
+    fling = Math.max(-12, Math.min(12, fling));
+    setCursor("");
+    schedule();
+  };
+  window.addEventListener("pointerdown", onDown);
+  window.addEventListener("pointermove", onMove, { passive: true });
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onUp);
+
   const ease = (x: number) => x * x * (3 - 2 * x);
-  const apply = (time: number) => {
+  /** Advances the motion by dt seconds; returns true while anything is still moving. */
+  const apply = (dt: number) => {
     scroll += (scrollTarget - scroll) * 0.08;
+    tilt += (tiltTarget - tilt) * 0.06;
+    if (!dragging) {
+      angle += (spinSpeed + fling) * dt;
+      fling *= Math.exp(-dt * 2.2);
+      if (Math.abs(fling) < 1e-3) fling = 0;
+    }
+    angle %= Math.PI * 2;
+    root.rotation.y = angle;
+    root.rotation.x = POSE_X + tilt * TILT;
     const p = ease(scroll);
-    root.rotation.y = POSE_Y + (reduce ? 0 : Math.sin((time / SWAY_PERIOD) * Math.PI * 2) * SWAY);
     plinth.rotation.x = -52 * DEG * p;
     for (const c of crowns) {
       c.mesh.position.set(c.base.x * (1 + p), c.base.y + c.rise * p * 1.2, c.base.z * (1 + 1.6 * p));
     }
+    return dragging || fling !== 0 || Math.abs(scrollTarget - scroll) > 1e-4 || Math.abs(tiltTarget - tilt) > 1e-4;
   };
 
   let visible = true;
   let pageVisible = !document.hidden;
   let raf = 0;
   let ready = false;
-  const start = performance.now();
+  let last = performance.now();
   const frame = () => {
     raf = 0;
-    apply((performance.now() - start) / 1000);
+    const now = performance.now();
+    const moving = apply(Math.min((now - last) / 1000, 0.1));
+    last = now;
     renderer.render(scene, camera);
     if (!ready) {
       ready = true;
       canvas.style.opacity = "1";
       options.onReady?.();
     }
-    if (!reduce) schedule(); // Reduced motion: one still frame, redrawn only on resize.
+    // Reduced motion: no idle spin, so frames are drawn only while dragging or settling.
+    if (!reduce || moving) schedule();
   };
-  const schedule = () => {
-    if (!raf && visible && pageVisible) raf = requestAnimationFrame(frame);
-  };
+  function schedule() {
+    if (raf || !visible || !pageVisible) return;
+    last = Math.max(last, performance.now() - 100);
+    raf = requestAnimationFrame(frame);
+  }
 
   const io = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -371,6 +448,11 @@ export function mountSculpture(el: HTMLElement, options: SculptureOptions = {}):
     ro.disconnect();
     document.removeEventListener("visibilitychange", onVisibility);
     window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("pointerdown", onDown);
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("pointercancel", onUp);
+    setCursor("");
     geometries.forEach((g) => g.dispose());
     materials.forEach((m) => m.dispose());
     envTarget.dispose();
