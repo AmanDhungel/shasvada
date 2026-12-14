@@ -1,4 +1,5 @@
 import { defineConfig } from "drizzle-kit";
+import { normalizeDatabaseUrl } from "./src/lib/db/url";
 
 /**
  * drizzle-kit settings.
@@ -10,7 +11,7 @@ export default defineConfig({
   out: "./drizzle",
   dialect: "postgresql",
   dbCredentials: {
-    url: process.env.DIRECT_DATABASE_URL ?? process.env.DATABASE_URL ?? "",
+    url: normalizeDatabaseUrl(process.env.DIRECT_DATABASE_URL ?? process.env.DATABASE_URL ?? ""),
   },
   strict: true,
   verbose: true,
