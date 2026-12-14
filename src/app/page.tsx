@@ -556,7 +556,9 @@ export default function Home() {
               {site.email ? (
                 <a href={`mailto:${site.email}`}>
                   <span className="sv-label">EMAIL</span>
-                  <span className="v">{site.email}</span>
+                  <span className="v">
+                    <BreakableEmail email={site.email} />
+                  </span>
                 </a>
               ) : null}
               <div>
@@ -625,8 +627,8 @@ export default function Home() {
               WhatsApp {site.whatsapp.display}
             </a>
             {site.email ? (
-              <a href={`mailto:${site.email}`} style={{ overflowWrap: "anywhere" }}>
-                {site.email}
+              <a href={`mailto:${site.email}`} style={{ overflowWrap: "break-word" }}>
+                <BreakableEmail email={site.email} />
               </a>
             ) : null}
             <span className="item">Bhaktapur, Nepal</span>
@@ -651,5 +653,18 @@ export default function Home() {
         </div>
       </footer>
     </div>
+  );
+}
+
+/** An email address that may wrap before the "@" rather than mid-word. */
+function BreakableEmail({ email }: { email: string }) {
+  const at = email.indexOf("@");
+  if (at <= 0) return <>{email}</>;
+  return (
+    <>
+      {email.slice(0, at)}
+      <wbr />
+      {email.slice(at)}
+    </>
   );
 }
