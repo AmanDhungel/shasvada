@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Service, Step } from "@/lib/landing";
+import { midSentence } from "./text";
 
 /* ── services ─────────────────────────────────────────────────────────── */
 
@@ -17,7 +18,7 @@ export function ServiceList({ items }: { items: Service[] }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- decorative transparent render */}
           <img className="sv-svc-prev sv-float" src={s.img} alt="" aria-hidden="true" loading="lazy" />
           <a
-            href="#contact"
+            href={`/services/${s.slug}`}
             className="sv-svc-row sv-fade"
             style={{ "--i": i } as React.CSSProperties}
             onFocus={() => setHover(i)}
@@ -45,6 +46,9 @@ export function ServiceList({ items }: { items: Service[] }) {
           </button>
           <div id={`svc-${s.num}`} className="sv-svc-panel" hidden={open !== i}>
             <p>{s.desc}</p>
+            <a href={`/services/${s.slug}`} className="sv-link sv-svc-more">
+              More about {midSentence(s.title)}
+            </a>
             {/* eslint-disable-next-line @next/next/no-img-element -- decorative transparent render */}
             <img src={s.img} alt="" aria-hidden="true" loading="lazy" />
           </div>

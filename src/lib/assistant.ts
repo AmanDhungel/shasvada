@@ -34,8 +34,9 @@ export function answer(question: string): AssistantAnswer {
     label: "Chat on WhatsApp",
     href: site.whatsapp.link(text || `Hi Shasvada, ${q}`),
   });
-  const go = (label: string, id: string): AssistantAction => ({ label, href: `#${id}`, close: true });
-  const book = go("Book a free consultation", "book");
+  // Full paths, so the links work from every page, not just home.
+  const go = (label: string, href: string): AssistantAction => ({ label, href, close: true });
+  const book = go("Book a free consultation", "/#book");
 
   if (/thank|thanks|dhanyabad/.test(c)) return { text: "You're welcome! Anything else I can help you with?" };
   if (/\b(hi|hello|hey|namaste|namaskar)\b/.test(c) && c.length < 24)
@@ -50,7 +51,7 @@ export function answer(question: string): AssistantAnswer {
   if (/service|offer|what do you do|provide/.test(c))
     return {
       text: "Our top services are AI for your business, AI training for teams, and AI-powered websites and apps.\nWe also build websites, mobile apps and custom software, host on AWS, design brands, and run SEO, social media and ads.",
-      actions: [go("See all services", "services")],
+      actions: [go("See all services", "/services")],
     };
   if (/price|cost|how much|budget|charge|\brate|\bfee|\bnpr\b|\brs\b|cheap|expensive/.test(c))
     return {
@@ -59,18 +60,18 @@ export function answer(question: string): AssistantAnswer {
     };
   if (/book|consult|meeting|appointment|schedule|call me|talk to/.test(c))
     return {
-      text: `Easy! Pick a day and time in the booking section below. You'll get a confirmation by email.\nOr message us on WhatsApp: ${wa}.`,
-      actions: [go("Pick a time", "book"), WA("Hi Shasvada, I'd like to book a free 30-minute consultation.")],
+      text: `Easy! Pick a day and time in the booking section on our home page. You'll get a confirmation by email.\nOr message us on WhatsApp: ${wa}.`,
+      actions: [go("Pick a time", "/#book"), WA("Hi Shasvada, I'd like to book a free 30-minute consultation.")],
     };
   if (/what'?s happening|whaustralia|\bwha\b|albatross|ticket/.test(c))
     return {
-      text: "What's Happening Australia is our biggest case study: a platform for Nepali events, businesses and deals across Australia, with real-time bookings, Stripe ticketing with QR check-in and an analytics dashboard. We also run its Facebook and Instagram, where one carousel passed 200,000 views.",
-      actions: [go("See our work", "work")],
+      text: "What's Happening Australia is our biggest case study: a platform for Nepali events, businesses and deals across Australia, with real-time bookings, Stripe ticketing with QR check-in and an analytics dashboard. We also run its Facebook and Instagram, where one carousel reached 200.2K views.",
+      actions: [go("See our work", "/work")],
     };
   if (/portfolio|project|client|example|case stud|your work|done before|built/.test(c))
     return {
-      text: "We have launched 10 websites and platforms, including What's Happening Australia, Maa Kali Hardware, SS Store and Suppliers, Skippy Education, 365 Migration Hub, DIDVERI and Flyoura.",
-      actions: [go("See our work", "work")],
+      text: "We have launched 11 websites and platforms, including Trekavdnepal, What's Happening Australia, Maa Kali Hardware, SS Store and Suppliers, Skippy Education, 365 Migration Hub, DIDVERI and Flyoura.",
+      actions: [go("See our work", "/work")],
     };
   if (/where|locat|office|address|bhaktapur|visit/.test(c))
     return {
@@ -87,7 +88,7 @@ export function answer(question: string): AssistantAnswer {
     };
   if (/social|facebook|instagram|tiktok|\bads?\b|advert|marketing|views|followers|boost/.test(c))
     return {
-      text: "We plan, design and run your Facebook, Instagram and TikTok, plus Meta and Google ads with proper tracking.\nOne carousel we ran for What's Happening Australia passed 200,000 views.",
+      text: "We plan, design and run your Facebook, Instagram and TikTok, plus Meta and Google ads with proper tracking.\nOne carousel we made for What's Happening Australia reached 200.2K views.",
     };
   if (/\bapps?\b|mobile|android|\bios\b|software|dashboard|system/.test(c))
     return {

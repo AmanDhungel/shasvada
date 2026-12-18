@@ -1,7 +1,21 @@
 import type { MetadataRoute } from "next";
+import { SITE_UPDATED } from "@/lib/content/dates";
+import { posts } from "@/lib/content/posts";
+import { servicePages } from "@/lib/content/services";
+import { caseStudies } from "@/lib/content/work";
 import { site } from "@/lib/site";
 
-/** The site is a single page. */
+/** Every public page, each with the date its content last changed. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: site.url, changeFrequency: "monthly", priority: 1 }];
+  const url = (path: string) => `${site.url}${path}`;
+  const newestPost = posts.reduce((d, p) => (p.updated > d ? p.updated : d), "");
+  return [
+    { url: site.url, lastModified: SITE_UPDATED },
+    { url: url("/services"), lastModified: SITE_UPDATED },
+    ...servicePages.map((s) => ({ url: url(`/services/${s.slug}`), lastModified: s.updated })),
+    { url: url("/work"), lastModified: SITE_UPDATED },
+    ...caseStudies.map((c) => ({ url: url(`/work/${c.slug}`), lastModified: c.updated })),
+    { url: url("/blog"), lastModified: newestPost || SITE_UPDATED },
+    ...posts.map((p) => ({ url: url(`/blog/${p.slug}`), lastModified: p.updated })),
+  ];
 }

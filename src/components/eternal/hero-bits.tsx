@@ -3,7 +3,8 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { onLoaded } from "./motion-director";
 
-const WORDS = ["We", "build", "what's", "next."] as const;
+// Typographic apostrophe: reads better, and is never escaped to &#x27; in the HTML.
+const WORDS = ["We", "build", "what’s", "next."] as const;
 /** Characters typed before each word starts (spaces between words count). */
 const OFFSETS = [0, 2, 7, 13];
 const TOTAL = 18;
@@ -12,6 +13,8 @@ const PAUSES: Record<number, number> = { 7: 260, 13: 260 };
 /**
  * "We build what's next." typed out after the intro. The server renders the
  * full text; with JS on, CSS hides it until typing starts so nothing flashes.
+ * It is the hero's slogan, not its heading: the H1 names what we do and where.
+ * Spaces between the lines keep the text readable as "We build what's next."
  */
 export function TypedHeadline() {
   const [typed, setTyped] = useState(TOTAL);
@@ -57,29 +60,28 @@ export function TypedHeadline() {
     const k = Math.max(0, Math.min(typed - OFFSETS[i], w.length));
     return (
       <span className={`w ${cls}`}>
-        <span aria-hidden="true">{w.slice(0, k)}</span>
+        <span>{w.slice(0, k)}</span>
         {caret && cur === i ? (
           <span className="sv-caret-w" aria-hidden="true">
             <span className="sv-caret" />
           </span>
         ) : null}
-        <span aria-hidden="true" className="rest">
-          {w.slice(k)}
-        </span>
+        <span className="rest">{w.slice(k)}</span>
       </span>
     );
   };
 
   return (
-    <h1 className={`sv-h1 sv-hero-out sv-mb${started ? " is-typing" : ""}`} aria-label="We build what's next.">
+    <p className={`sv-h1 sv-hero-out sv-mb${started ? " is-typing" : ""}`}>
       <span className="ln ln-1">
         {word(0, "thin")}
         <Fragment> </Fragment>
         {word(1, "thin")}
       </span>
-      <span className="ln">{word(2, "bold")}</span>
+      {" "}
+      <span className="ln">{word(2, "bold")}</span>{" "}
       <span className="ln indent">{word(3, "bold")}</span>
-    </h1>
+    </p>
   );
 }
 

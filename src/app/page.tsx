@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { AssistantDock } from "@/components/eternal/assistant-dock";
@@ -7,14 +8,22 @@ import { EternalStage } from "@/components/eternal/eternal-stage";
 import { MagnetLink, TypedHeadline } from "@/components/eternal/hero-bits";
 import { ArrowDown, ArrowUpRight } from "@/components/eternal/icons";
 import { MotionDirector } from "@/components/eternal/motion-director";
+import { PoptinPixel } from "@/components/eternal/poptin";
 import { CountUp, ProcessTrack, ServiceList, WorkSwipe } from "@/components/eternal/section-bits";
 import { SiteHeader } from "@/components/eternal/site-header";
+import { PostCard } from "@/components/eternal/cards";
+import { JsonLd } from "@/components/eternal/page-shell";
+import { BreakableEmail, SiteFooter } from "@/components/eternal/site-footer";
+import { formatDate } from "@/lib/content/dates";
+import { posts } from "@/lib/content/posts";
+import { caseStudies, stats } from "@/lib/content/work";
+import { organization, website } from "@/lib/jsonld";
 import { moreClients, services, steps, work, type Work } from "@/lib/landing";
 import { site } from "@/lib/site";
 import "./eternal.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Shasvada Infotech: AI, software, design and marketing" },
+  title: { absolute: "Shasvada Infotech: AI, websites and marketing in Kathmandu Valley" },
   alternates: { canonical: "/" },
 };
 
@@ -40,14 +49,9 @@ function Shot({ w, ratio, label }: { w: Work; ratio: string; label?: boolean }) 
 }
 
 export default function Home() {
-  const [wha, maaKali, skippy, didveri, migration] = work;
-  const socials = [
-    { label: "Facebook", href: site.social.facebook },
-    { label: "Instagram", href: site.social.instagram },
-    { label: "TikTok", href: site.social.tiktok },
-    { label: "YouTube", href: site.social.youtube },
-  ].filter((s): s is { label: string; href: string } => !!s.href);
-  const year = 2026;
+  const [trek, wha, maaKali, didveri, skippy] = work;
+  const social = caseStudies.find((c) => c.slug === "social-media-management");
+  const listed = moreClients.filter((c) => c !== social);
 
   return (
     <div id="top" className="sv-root">
@@ -56,7 +60,9 @@ export default function Home() {
           <feGaussianBlur id="sv-mblur-g" in="SourceGraphic" stdDeviation="0 0" />
         </filter>
       </svg>
+      <JsonLd data={[organization(), website()]} />
       <MotionDirector />
+      <PoptinPixel />
       <AssistantDock />
       <SiteHeader />
 
@@ -72,7 +78,7 @@ export default function Home() {
             label="The Eternal Form: a chrome infinity band, a champagne mast and three stacked 45 degree crowns"
           />
           <div className="sv-hero-inner">
-            <div className="sv-hero-tags sv-fade" style={v(0, 100)}>
+            <div aria-hidden="true" className="sv-hero-tags sv-fade" style={v(0, 100)}>
               <span>CREATIVE TECHNOLOGY</span>
               <span>DIGITAL GROWTH</span>
               <span>NEPAL × GLOBAL</span>
@@ -80,17 +86,27 @@ export default function Home() {
             <TypedHeadline />
             <div className="sv-hero-foot">
               <div className="sv-hero-copy">
-                <p className="sv-hero-sub">AI, software, design and marketing — connected to move your business forward.</p>
+                <h1 className="sv-hero-sub">
+                  AI, websites, apps and digital marketing for businesses in Kathmandu Valley, Nepal and abroad.
+                </h1>
+                <p className="sv-hero-answer sv-fade" style={v(0, 700)}>
+                  Start with a free 30-minute call. You get a fixed, written quote and timeline before any work starts.
+                </p>
                 <div className="sv-hero-ctas sv-fade" style={v(0, 750)}>
-                  <MagnetLink href="#contact" className="sv-btn">
-                    Start a Project
+                  <MagnetLink href="#book" className="sv-btn">
+                    Book a free 30-minute call
                     <ArrowUpRight />
                   </MagnetLink>
                   <a href="#services" className="sv-link">
-                    Explore What We Do
+                    Explore our services
                     <ArrowDown />
                   </a>
                 </div>
+                <p className="sv-hero-proof sv-fade" style={v(0, 900)}>
+                  Trusted by {stats.brands} brands in Nepal, Australia and the US, including{" "}
+                  <a href={`/work/${trek.slug}`}>{trek.name}</a>, <a href={`/work/${wha.slug}`}>{wha.name}</a> and{" "}
+                  <a href={`/work/${maaKali.slug}`}>{maaKali.name}</a>. <Link href="/work">See all case studies</Link>.
+                </p>
               </div>
               <div aria-hidden="true" className="sv-scrollcue sv-fade" style={v(0, 1100)}>
                 <span className="txt">SCROLL</span>
@@ -106,8 +122,10 @@ export default function Home() {
         <section id="about" aria-label="Philosophy" className="sv-section sv-bg-navy sv-about sv-morph" data-reveal>
           <div aria-hidden="true" className="sv-about-cols sv-amb-cols" />
           <div className="sv-inner sv-exit" style={{ position: "relative" }}>
-            <p className="sv-kicker sv-fade">02 — PHILOSOPHY</p>
-            <h2 className="sv-h2 sv-display sv-mb">
+            <h2 className="sv-kicker sv-kicker-h sv-fade">
+              <span aria-hidden="true">02 — </span>About Shasvada Infotech, Bhaktapur
+            </h2>
+            <p className="sv-h2 sv-display sv-mb">
               <span className="sv-mask sv-kl">
                 <span className="sv-up" style={v(0)}>
                   Eternal
@@ -128,7 +146,7 @@ export default function Home() {
                   execution.
                 </span>
               </span>
-            </h2>
+            </p>
             <div className="sv-about-fig sv-d-only">
               <figure className="sv-img sv-img-l" style={v(3)}>
                 <Image
@@ -192,8 +210,10 @@ export default function Home() {
           <div className="sv-inner sv-exit">
             <div className="sv-svc-head">
               <div>
-                <p className="sv-kicker sv-fade">03 — CAPABILITIES</p>
-                <h2 className="sv-h2 sv-mb">
+                <h2 className="sv-kicker sv-kicker-h sv-fade">
+                  <span aria-hidden="true">03 — </span>Our services: AI, websites, apps, branding, SEO and hosting
+                </h2>
+                <p className="sv-h2 sv-mb">
                   <span className="sv-mask sv-kl">
                     <span className="sv-up" style={v(0)}>
                       One vision.
@@ -209,10 +229,11 @@ export default function Home() {
                       capabilities.
                     </span>
                   </span>
-                </h2>
+                </p>
               </div>
               <p className="sv-fade" style={v(0, 300)}>
-                Six disciplines, one team, one standard of work. Move across the list to preview each one.
+                Six disciplines, one team, one standard of work. Move across the list to preview each one, or{" "}
+                <Link href="/services">compare all six services</Link>.
               </p>
             </div>
             <ServiceList items={services} />
@@ -223,8 +244,10 @@ export default function Home() {
         <section id="work" aria-label="Selected work" className="sv-section sv-bg-navy sv-work sv-morph" data-reveal>
           <div className="sv-inner sv-exit" style={{ paddingBottom: "136px" }}>
             <div className="sv-head-pad">
-              <p className="sv-kicker sv-fade">04 — SELECTED WORK</p>
-              <h2 className="sv-h2 sv-display sv-mb">
+              <h2 className="sv-kicker sv-kicker-h sv-fade">
+                <span aria-hidden="true">04 — </span>Case studies: selected work
+              </h2>
+              <p className="sv-h2 sv-display sv-mb">
                 <span className="sv-mask sv-kl">
                   <span className="sv-up" style={v(0)}>
                     <span className="sv-d-only">Made to move</span>
@@ -242,37 +265,37 @@ export default function Home() {
                     <span className="sv-m-only">forward.</span>
                   </span>
                 </span>
-              </h2>
+              </p>
             </div>
 
             <div className="sv-d-only">
               <div className="sv-work-row" style={{ marginTop: "88px", alignItems: "flex-start" }}>
-                <a href="#contact" className="sv-work-card" style={{ flex: "7 1 520px" }}>
+                <a href={`/work/${trek.slug}`} className="sv-work-card" style={{ flex: "7 1 520px" }}>
                   <div className="sv-img sv-mb" style={v(0)}>
-                    <Shot w={wha} ratio="16 / 10" />
+                    <Shot w={trek} ratio="16 / 10" />
                   </div>
                   <div className="sv-work-meta sv-fade" style={v(1)}>
-                    <h3 style={{ fontSize: "40px" }}>{wha.name}</h3>
-                    <span className="sv-tag">{wha.tag}</span>
+                    <h3 style={{ fontSize: "40px" }}>{trek.name}</h3>
+                    <span className="sv-tag">{trek.tag}</span>
                   </div>
-                  <p style={{ maxWidth: "36em" }}>{wha.desc}</p>
+                  <p style={{ maxWidth: "36em" }}>{trek.desc}</p>
                 </a>
-                <a href="#contact" className="sv-work-card" style={{ flex: "4 1 300px", marginTop: "160px" }}>
+                <a href={`/work/${wha.slug}`} className="sv-work-card" style={{ flex: "4 1 300px", marginTop: "160px" }}>
                   <div className="sv-img sv-img-r sv-mb" style={v(0)}>
-                    <Shot w={maaKali} ratio="4 / 5" />
+                    <Shot w={wha} ratio="4 / 5" />
                   </div>
                   <span className="sv-tag" style={{ display: "block", marginTop: "20px" }}>
-                    {maaKali.tag}
+                    {wha.tag}
                   </span>
-                  <h3 style={{ marginTop: "8px", fontSize: "32px" }}>{maaKali.name}</h3>
-                  <p>{maaKali.desc}</p>
+                  <h3 style={{ marginTop: "8px", fontSize: "32px" }}>{wha.name}</h3>
+                  <p>{wha.desc}</p>
                 </a>
               </div>
 
               <div className="sv-work-row" style={{ marginTop: "96px", alignItems: "flex-end" }}>
-                <a href="#contact" className="sv-work-card" style={{ flex: "4 1 300px" }}>
+                <a href={`/work/${maaKali.slug}`} className="sv-work-card" style={{ flex: "4 1 300px" }}>
                   <span className="sv-tag" style={{ display: "block" }}>
-                    {skippy.tag}
+                    {maaKali.tag}
                   </span>
                   <h3
                     style={{
@@ -285,16 +308,16 @@ export default function Home() {
                       textTransform: "uppercase",
                     }}
                   >
-                    Skippy
+                    Maa Kali
                     <br />
-                    Education
+                    Hardware
                   </h3>
                   <div className="sv-img sv-img-l sv-mb" style={v(0)}>
-                    <Shot w={skippy} ratio="1 / 1" />
+                    <Shot w={maaKali} ratio="1 / 1" />
                   </div>
-                  <p style={{ marginTop: "14px" }}>{skippy.desc}</p>
+                  <p style={{ marginTop: "14px" }}>{maaKali.desc}</p>
                 </a>
-                <a href="#contact" className="sv-work-card" style={{ flex: "6 1 440px" }}>
+                <a href={`/work/${didveri.slug}`} className="sv-work-card" style={{ flex: "6 1 440px" }}>
                   <div className="sv-img sv-img-r sv-mb" style={v(0)}>
                     <Shot w={didveri} ratio="3 / 2" />
                   </div>
@@ -307,12 +330,17 @@ export default function Home() {
               </div>
 
               <div className="sv-work-more">
-                <a href="#contact" className="sv-work-card sv-img sv-img-l sv-mb" style={{ ...v(0), flex: "1 1 520px" }}>
-                  <Shot w={migration} ratio="21 / 8" />
+                <a
+                  href={`/work/${skippy.slug}`}
+                  aria-label={`${skippy.name} case study`}
+                  className="sv-work-card sv-img sv-img-l sv-mb"
+                  style={{ ...v(0), flex: "1 1 520px" }}
+                >
+                  <Shot w={skippy} ratio="21 / 8" />
                 </a>
                 <div className="sv-fade" style={{ ...v(1), flex: "0 1 380px" }}>
                   <span className="sv-tag" style={{ display: "block" }}>
-                    {migration.tag}
+                    {skippy.tag}
                   </span>
                   <h3
                     style={{
@@ -323,20 +351,31 @@ export default function Home() {
                       lineHeight: 1.05,
                     }}
                   >
-                    {migration.name}
+                    <a href={`/work/${skippy.slug}`} style={{ textDecoration: "none" }}>
+                      {skippy.name}
+                    </a>
                   </h3>
-                  <p style={{ margin: "10px 0 0", color: "var(--mist)", fontSize: "15px" }}>{migration.desc}</p>
+                  <p style={{ margin: "10px 0 0", color: "var(--mist)", fontSize: "15px" }}>{skippy.desc}</p>
                   <p className="sv-tag" style={{ margin: "28px 0 0", color: "var(--mist)" }}>
                     ALSO TRUSTED BY
                   </p>
                   <ul className="sv-clientlist">
-                    {moreClients.map((c) => (
-                      <li key={c}>{c}</li>
+                    {listed.map((c) => (
+                      <li key={c.slug}>
+                        <a href={`/work/${c.slug}`}>{c.name}</a>
+                      </li>
                     ))}
+                    {social
+                      ? ["Bamboo Home Support", "Bamboo Nursing", "NavigateWell"].map((n) => (
+                          <li key={n}>
+                            <a href={`/work/${social.slug}`}>{n}</a>
+                          </li>
+                        ))
+                      : null}
                   </ul>
-                  <a href="#contact" className="sv-link" style={{ marginTop: "24px" }}>
-                    Start your project
-                  </a>
+                  <Link href="/work" className="sv-link" style={{ marginTop: "24px" }}>
+                    See all {caseStudies.length} case studies
+                  </Link>
                 </div>
               </div>
             </div>
@@ -344,7 +383,7 @@ export default function Home() {
             <div className="sv-m-only">
               <WorkSwipe count={work.length}>
                 {work.map((w, i) => (
-                  <a key={w.name} href="#contact" className="sv-work-card sv-fade" style={v(i)}>
+                  <a key={w.slug} href={`/work/${w.slug}`} className="sv-work-card sv-fade" style={v(i)}>
                     <div className="sv-img sv-mb">
                       <Shot w={w} ratio="4 / 5" />
                     </div>
@@ -354,6 +393,9 @@ export default function Home() {
                   </a>
                 ))}
               </WorkSwipe>
+              <Link href="/work" className="sv-link" style={{ marginTop: "28px" }}>
+                See all {caseStudies.length} case studies
+              </Link>
             </div>
           </div>
         </section>
@@ -361,7 +403,9 @@ export default function Home() {
         {/* ── 05 impact ── */}
         <section id="impact" aria-label="Impact" className="sv-impact sv-morph" data-reveal>
           <div className="sv-inner sv-exit">
-            <p className="sv-kicker sv-fade">05 — IMPACT</p>
+            <h2 className="sv-kicker sv-kicker-h sv-fade">
+              <span aria-hidden="true">05 — </span>Results for our clients
+            </h2>
             <div className="sv-impact-top">
               <p className="sv-big sv-mb">
                 <span className="sv-mask">
@@ -373,8 +417,10 @@ export default function Home() {
               <div className="sv-impact-note sv-fade" style={v(2)}>
                 <span className="sv-label">VIEWS ON ONE CAROUSEL</span>
                 <p>
-                  Posted for What&apos;s Happening Australia to announce Albatross Nepal&apos;s Australia tour. 877
-                  interactions, almost all on Instagram.
+                  Posted for What&apos;s Happening Australia on{" "}
+                  <time dateTime={stats.carouselDate}>{formatDate(stats.carouselDate)}</time> to announce Albatross
+                  Nepal&apos;s IBTIDAA Australia tour: 199K of the views were on Instagram, with 877 interactions.{" "}
+                  <Link href="/work/whats-happening-australia">Read the case study</Link>.
                 </p>
               </div>
             </div>
@@ -383,7 +429,7 @@ export default function Home() {
                 <p className="n sv-mb sv-display" style={{ fontWeight: 800 }}>
                   <span className="sv-mask">
                     <span className="sv-up" style={v(1)}>
-                      <CountUp to={13} pad={2} />
+                      <CountUp to={stats.brands} pad={2} />
                     </span>
                   </span>
                 </p>
@@ -395,7 +441,7 @@ export default function Home() {
                 <p className="n sv-mb sv-display" style={{ fontWeight: 300 }}>
                   <span className="sv-mask">
                     <span className="sv-up" style={v(2)}>
-                      <CountUp to={10} pad={2} />
+                      <CountUp to={stats.launched} pad={2} />
                     </span>
                   </span>
                 </p>
@@ -407,7 +453,7 @@ export default function Home() {
                 <p className="n sv-mb sv-syne" style={{ fontWeight: 800, letterSpacing: "-0.04em" }}>
                   <span className="sv-mask">
                     <span className="sv-up" style={v(3)}>
-                      <CountUp to={5} pad={2} />
+                      <CountUp to={stats.social} pad={2} />
                     </span>
                   </span>
                 </p>
@@ -423,8 +469,10 @@ export default function Home() {
         <section id="studio" aria-label="Studio" className="sv-bg-ink sv-studio sv-morph" data-reveal style={{ overflow: "hidden" }}>
           <div className="sv-inner sv-exit">
             <div className="sv-studio-head">
-              <p className="sv-kicker sv-fade">06 — STUDIO</p>
-              <h2 className="sv-h2 sv-mb">
+              <h2 className="sv-kicker sv-kicker-h sv-fade">
+                <span aria-hidden="true">06 — </span>Why work with our studio in Kathmandu Valley
+              </h2>
+              <p className="sv-h2 sv-mb">
                 <span className="sv-mask sv-kr a">
                   <span className="sv-up" style={v(0)}>
                     Not just digital.
@@ -442,7 +490,7 @@ export default function Home() {
                     </span>
                   </span>
                 </span>
-              </h2>
+              </p>
             </div>
             <figure className="sv-studio-fig">
               <div aria-hidden="true" className="frame" />
@@ -485,8 +533,10 @@ export default function Home() {
           <div className="sv-inner sv-exit" style={{ paddingBottom: "136px" }}>
             <div className="sv-proc-head">
               <div>
-                <p className="sv-kicker sv-fade">07 — PROCESS</p>
-                <h2 className="sv-h2 sv-display sv-mb">
+                <h2 className="sv-kicker sv-kicker-h sv-fade">
+                  <span aria-hidden="true">07 — </span>How a project works
+                </h2>
+                <p className="sv-h2 sv-display sv-mb">
                   <span className="sv-mask sv-kr a">
                     <span className="sv-up" style={v(0)}>
                       <span className="ln-a">From</span> <span className="ln-a">possibility</span>
@@ -497,7 +547,7 @@ export default function Home() {
                       to reality.
                     </span>
                   </span>
-                </h2>
+                </p>
               </div>
               <p id="process-pct" className="sv-tag" aria-hidden="true" style={{ margin: 0 }}>
                 PROGRESS 00%
@@ -507,7 +557,31 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 08 contact + 09 booking ── */}
+        {/* ── 08 guides ── */}
+        <section id="blog" aria-labelledby="blog-heading" className="sv-section sv-bg-ink sv-home-blog" data-reveal>
+          <div className="sv-inner">
+            <h2 id="blog-heading" className="sv-kicker sv-kicker-h sv-fade">
+              <span aria-hidden="true">08 — </span>Guides for businesses in Nepal
+            </h2>
+            <p className="sv-h2 sv-display sv-mb sv-home-blog-title">
+              <span className="sv-mask sv-kl">
+                <span className="sv-up" style={v(0)}>
+                  Straight answers.
+                </span>
+              </span>
+            </p>
+            <div className="sv-grid-cards sv-grid-3 sv-fade" style={v(1)}>
+              {posts.map((p) => (
+                <PostCard key={p.slug} post={p} />
+              ))}
+            </div>
+            <Link href="/blog" className="sv-link sv-fade" style={{ ...v(2), marginTop: "32px" }}>
+              Read all guides on the blog
+            </Link>
+          </div>
+        </section>
+
+        {/* ── 09 contact + 10 booking ── */}
         <section id="contact" aria-label="Start a project" className="sv-section sv-bg-ink sv-contact sv-morph" data-reveal>
           <div className="sv-inner">
             <div aria-hidden="true" className="sv-contact-art sv-par">
@@ -520,8 +594,10 @@ export default function Home() {
                 sizes="(max-width: 760px) 340px, 44vw"
               />
             </div>
-            <p className="sv-kicker sv-fade rel">08 — CONTACT</p>
-            <h2 className="sv-h2 sv-display sv-mb rel">
+            <h2 className="sv-kicker sv-kicker-h sv-fade rel">
+              <span aria-hidden="true">09 — </span>Contact Shasvada Infotech or book a free consultation
+            </h2>
+            <p className="sv-h2 sv-display sv-mb rel">
               <span className="sv-mask sv-kl a">
                 <span className="sv-up" style={v(0)}>
                   <span className="w">Ready</span> <span className="w">to build</span>
@@ -532,13 +608,13 @@ export default function Home() {
                   <span className="w">what&apos;s</span> <span className="w">next?</span>
                 </span>
               </span>
-            </h2>
+            </p>
             <p className="sv-contact-lead sv-fade rel" style={v(2)}>
               Let&apos;s turn your next big idea into something real.
             </p>
             <div className="sv-contact-ctas sv-fade rel" style={v(3)}>
               <a href="#contact-form" className="sv-btn">
-                Start a Project
+                Send us a message
                 <ArrowUpRight />
               </a>
               <a href="#book" className="sv-btn-ghost">
@@ -569,7 +645,7 @@ export default function Home() {
 
             <div id="book" className="sv-book sv-fade" style={v(6)}>
               <div>
-                <p className="sv-kicker">09 — BOOK A CALL</p>
+                <p className="sv-kicker">10 — BOOK A CALL</p>
                 <h3>Book a free 30-minute consultation</h3>
                 <p className="sv-book-copy">
                   Pick a day, then choose a time that suits you. You&apos;ll get a confirmation by email.
@@ -588,83 +664,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer id="footer" className="sv-footer" data-reveal>
-        <div aria-hidden="true" className="sv-wm-solid sv-wm">
-          <span>
-            <span className="sv-d-only">SHASVADA</span>
-            <span className="sv-m-only">SHAS</span>
-          </span>
-        </div>
-        <div aria-hidden="true" className="sv-wm-solid sv-wm sv-m-only" style={{ height: "auto", lineHeight: 0.92 }}>
-          VADA
-        </div>
-        <div className="sv-foot-cols sv-fade">
-          <div className="brand">
-            {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo */}
-            <img src="/brand/lockup-silver.svg" alt="Shasvada Infotech" width={120} height={30} />
-            <p>Eternal competence. AI, software, design and marketing from Bhaktapur, Nepal.</p>
-          </div>
-          <nav aria-label="Footer" className="narrow">
-            <span className="sv-label">NAVIGATE</span>
-            <a href="#top">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#work">Work</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <div className="wide">
-            <span className="sv-label">SERVICES</span>
-            <span className="item">AI and automation</span>
-            <span className="item">Web and digital experiences</span>
-            <span className="item">Software and apps</span>
-            <span className="item">Brand identity and UI/UX</span>
-            <span className="item">SEO, social and ads</span>
-            <span className="item">Hosting and support</span>
-          </div>
-          <div className="wide">
-            <span className="sv-label">CONTACT</span>
-            <a href={site.whatsapp.link()} target="_blank" rel="noopener">
-              WhatsApp {site.whatsapp.display}
-            </a>
-            {site.email ? (
-              <a href={`mailto:${site.email}`} style={{ overflowWrap: "break-word" }}>
-                <BreakableEmail email={site.email} />
-              </a>
-            ) : null}
-            <span className="item">Bhaktapur, Nepal</span>
-          </div>
-          {socials.length ? (
-            <nav aria-label="Social" className="narrow">
-              <span className="sv-label">FOLLOW</span>
-              {socials.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener">
-                  {s.label}
-                </a>
-              ))}
-            </nav>
-          ) : null}
-        </div>
-        <div className="sv-foot-base">
-          <span>© {year} SHASVADA INFOTECH</span>
-          <span>
-            <span className="sv-d-only">27.6710° N, 85.4298° E</span>
-            <span className="sv-m-only">27.67°N 85.43°E</span>
-          </span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
-  );
-}
-
-/** An email address that may wrap before the "@" rather than mid-word. */
-function BreakableEmail({ email }: { email: string }) {
-  const at = email.indexOf("@");
-  if (at <= 0) return <>{email}</>;
-  return (
-    <>
-      {email.slice(0, at)}
-      <wbr />
-      {email.slice(at)}
-    </>
   );
 }

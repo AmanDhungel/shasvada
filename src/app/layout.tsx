@@ -67,7 +67,7 @@ const plexMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Shasvada Infotech: AI, software, design and marketing",
+    default: "Shasvada Infotech: AI, websites and marketing in Kathmandu Valley",
     template: "%s | Shasvada Infotech",
   },
   description: site.description,
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: "Shasvada Infotech: AI, software, design and marketing",
+    title: "Shasvada Infotech: AI, websites and marketing in Kathmandu Valley",
     description: site.description,
     url: "/",
     locale: "en_US",

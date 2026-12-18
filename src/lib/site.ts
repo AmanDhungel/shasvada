@@ -19,7 +19,7 @@ export const site = {
   shortName: "Shasvada",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   description:
-    "Shasvada Infotech puts AI to work in your business, builds your website and apps, and runs the marketing that brings customers in. Based in Bhaktapur, Nepal. Your first 30 minutes are free.",
+    "Shasvada Infotech puts AI to work in your business, builds your website and apps, and runs the marketing that brings customers in. Based in Bhaktapur, Kathmandu Valley, Nepal. Your first 30 minutes are free.",
   address: "Radhe Radhe, Bhaktapur, Nepal",
   mapQuery: "Radhe Radhe, Bhaktapur, Nepal",
   whatsapp: {
