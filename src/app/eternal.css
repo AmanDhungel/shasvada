@@ -910,6 +910,7 @@ body {
 }
 .sv-hero-sub {
   margin: 0;
+  font-weight: 400;
   font-size: 18px;
   line-height: 1.6;
   opacity: 0;
