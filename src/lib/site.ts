@@ -6,8 +6,8 @@
 
 const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "9779740856998").replace(/\D/g, "");
 
-/** Local format for display, e.g. 9779740856998 -> 9740856998 */
-const whatsappDisplay = whatsappNumber.startsWith("977") ? whatsappNumber.slice(3) : whatsappNumber;
+/** For display, with the country code so people abroad can dial it, e.g. 9779740856998 -> +977 9740856998 */
+const whatsappDisplay = whatsappNumber.startsWith("977") ? `+977 ${whatsappNumber.slice(3)}` : `+${whatsappNumber}`;
 
 function clean(value: string | undefined): string | null {
   const v = value?.trim();

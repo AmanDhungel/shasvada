@@ -7,15 +7,24 @@ import { australia as page } from "@/lib/content/australia";
 import { formatDate } from "@/lib/content/dates";
 import { getServicePage } from "@/lib/content/services";
 import { getCaseStudy } from "@/lib/content/work";
-import { breadcrumbs, faqPage } from "@/lib/jsonld";
+import { breadcrumbs, faqPage, webPage } from "@/lib/jsonld";
+import { languageAlternates } from "@/lib/languages";
 import { site } from "@/lib/site";
 import "../eternal.css";
 
 export const metadata: Metadata = {
   title: page.title,
   description: page.description,
-  alternates: { canonical: page.path },
-  openGraph: { type: "website", title: page.title, description: page.description, url: page.path },
+  alternates: { canonical: page.path, languages: languageAlternates },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_AU",
+    title: page.title,
+    description: page.description,
+    url: page.path,
+    images: "/opengraph-image.png",
+  },
 };
 
 export default function AustraliaPage() {
@@ -25,7 +34,7 @@ export default function AustraliaPage() {
   ];
   return (
     <PageShell current="services" updated={page.updated}>
-      <JsonLd data={[breadcrumbs(crumbs), faqPage(page.faqs)]} />
+      <JsonLd data={[webPage({ ...page, code: "en-AU" }), breadcrumbs(crumbs), faqPage(page.faqs)]} />
 
       <section className="sv-page-hero">
         <div aria-hidden="true" className="sv-hero-grid sv-amb-grid" />
@@ -155,7 +164,7 @@ export default function AustraliaPage() {
         </div>
       </section>
 
-      <CtaBand heading="Tell us what you need">
+      <CtaBand heading="Got something in mind? Let's have a chat">
         Book a free 30-minute call. You&apos;ll get a fixed written quote with the plan and timeline, and nothing is
         charged until you agree.
       </CtaBand>

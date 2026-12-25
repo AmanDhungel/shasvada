@@ -3665,3 +3665,34 @@ li.is-on .sv-svc-arrow {
   line-height: 0.95;
   font-weight: 300;
 }
+
+/* ── language links in the footer ── */
+.sv-langs {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 var(--pad) 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+}
+.sv-langs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sv-langs a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.sv-langs a[aria-current="page"] {
+  color: var(--silver) !important;
+}
+@media (max-width: 760px) {
+  .sv-langs {
+    padding: 28px 20px 0;
+  }
+}

@@ -8,11 +8,11 @@ import type { Faq, ServiceSlug } from "./services";
 export const australia = {
   path: "/australia",
   /** <title>, without the site name. */
-  title: "Websites and AI for Australian businesses",
+  title: "Web design and AI for Australian small business",
   description:
-    "AI assistants, websites, apps and marketing for Australian businesses. See our work in Sydney and Canberra, then book a free 30-minute call.",
-  h1: "Websites, AI and marketing for Australian businesses",
-  lead: "We build websites, AI assistants and apps, and we run social media. We already work with clients in Australia. You talk directly with the people doing the work, and you see a fixed written quote before anything starts.",
+    "Enquiries slipping through after hours? We build websites, AI assistants and booking systems for Aussie small businesses. Free 30-minute call.",
+  h1: "Web design, AI and marketing for Australian small businesses",
+  lead: "Need a better website, or an AI assistant to answer enquiries after you've knocked off for the day? We build both, and we already work with clients in Sydney and Canberra. You deal straight with the people doing the work, and you get a fixed written quote before we start.",
   updated: "2026-12-25",
   /** Case studies to show, with the wording this page uses for each. */
   work: [
@@ -32,7 +32,7 @@ export const australia = {
   ],
   problems: {
     intro:
-      "Some customers look you up after you've finished for the day. If your website can't answer them, they may try the next business on the list. We can help if:",
+      "You're on the tools, behind the counter or flat out with a customer, and someone's looking you up on their phone. If your website can't answer them, they may try the next business on the list. We can help if:",
     list: [
       "Your phone or inbox fills with the same questions every week",
       "Your enquiry form leaves out details you need, such as the suburb, the type of job or how urgent it is",
@@ -74,7 +74,7 @@ export const australia = {
     },
   ] satisfies { service: ServiceSlug; title: string; desc: string }[],
   remote:
-    "We're based in Bhaktapur, in the Kathmandu Valley, and we work with Australian clients online. Our mornings are your early afternoon on the east coast, so there's time to talk during your working day.",
+    "We're based in Bhaktapur, in the Kathmandu Valley, and we work with Australian clients online. We're not around the corner, and we'll always be upfront about that. When it's 9 am here, it's 2.15 pm in Sydney over summer and 11.15 am in Perth, so there's time for a chat before you finish up.",
   steps: [
     { title: "Talk", desc: "A free 30-minute call about your business, your customers and what you need." },
     { title: "Plan", desc: "You see the plan, the screens, the timeline and the price before we build anything." },
@@ -85,6 +85,10 @@ export const australia = {
     {
       q: "Do you have an office in Australia?",
       a: "No. Our studio is in Bhaktapur, Nepal, and we work with Australian clients online. You can see their case studies on this page.",
+    },
+    {
+      q: "Do I need to be in Sydney or Canberra?",
+      a: "No. We work online, so it's the same whether you're in Dubbo or Darwin.",
     },
     {
       q: "What does it cost?",

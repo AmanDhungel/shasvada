@@ -2,6 +2,7 @@ import Link from "next/link";
 import { servicePages } from "@/lib/content/services";
 import { formatDate, SITE_UPDATED } from "@/lib/content/dates";
 import { site } from "@/lib/site";
+import { LanguageLinks } from "@/components/landing/language-links";
 
 /** An email address that may wrap before the "@" rather than mid-word. */
 export function BreakableEmail({ email }: { email: string }) {
@@ -88,6 +89,7 @@ export function SiteFooter({ updated = SITE_UPDATED, reveal = true }: { updated?
           </nav>
         ) : null}
       </div>
+      <LanguageLinks />
       <div className="sv-foot-base">
         <span>© {year} SHASVADA INFOTECH</span>
         <span>

@@ -68,6 +68,22 @@ export function website(): Json {
   };
 }
 
+/** A page written for one language or country. */
+export function webPage(page: { path: string; title: string; description: string; code: string; updated: string }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${abs(page.path)}#webpage`,
+    url: abs(page.path),
+    name: page.title,
+    description: page.description,
+    inLanguage: page.code,
+    dateModified: page.updated,
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": ORG_ID },
+  };
+}
+
 export function breadcrumbs(items: { name: string; path: string }[]): Json {
   return {
     "@context": "https://schema.org",

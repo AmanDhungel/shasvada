@@ -1,0 +1,135 @@
+/* The language versions: /international, /zh, /es, /ja, /fr. Loaded after eternal.css. */
+
+/* Chinese and Japanese use the reader's own system fonts: the site's fonts hold
+   Latin letters only. `lang` on the page picks the right letter shapes. */
+.sv-landing:lang(zh-Hans) {
+  --cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+}
+.sv-landing:lang(ja) {
+  --cjk:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+}
+.sv-landing:lang(zh-Hans),
+.sv-landing:lang(ja) {
+  --f-head: var(--cjk);
+  --f-body: var(--font-sora), var(--cjk);
+  --f-mono: var(--cjk);
+  line-height: 1.75;
+}
+.sv-landing:lang(zh-Hans) .sv-page-hero h1,
+.sv-landing:lang(zh-Hans) .sv-cta-band h2,
+.sv-landing:lang(zh-Hans) .sv-menu a.item,
+.sv-landing:lang(ja) .sv-page-hero h1,
+.sv-landing:lang(ja) .sv-cta-band h2,
+.sv-landing:lang(ja) .sv-menu a.item {
+  font-family: var(--cjk);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.sv-landing:lang(zh-Hans) .sv-page-hero h1,
+.sv-landing:lang(ja) .sv-page-hero h1 {
+  font-size: clamp(30px, 4vw, 54px);
+  line-height: 1.3;
+}
+.sv-landing:lang(ja) .sv-page-hero h1,
+.sv-landing:lang(ja) .sv-sec-title,
+.sv-landing:lang(ja) .sv-cta-band h2 {
+  word-break: auto-phrase; /* break between phrases where the browser can */
+}
+.sv-landing:lang(zh-Hans) .sv-sec-title,
+.sv-landing:lang(zh-Hans) .sv-cta-band h2,
+.sv-landing:lang(ja) .sv-sec-title,
+.sv-landing:lang(ja) .sv-cta-band h2 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+.sv-landing .sv-menu a.item {
+  font-size: 22px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.sv-landing .sv-cta-band h2 {
+  text-transform: none;
+}
+.sv-landing .sv-navlinks a {
+  padding: 12px 14px;
+}
+.sv-landing .sv-crumbs ol,
+.sv-landing .sv-field > span:first-child,
+.sv-landing .sv-footer .sv-label,
+.sv-landing .sv-foot-base {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 13px;
+}
+.sv-landing .sv-btn {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  line-height: 1.35;
+}
+
+.sv-lang-note {
+  margin: 20px 0 0;
+  max-width: 44em;
+  padding-left: 14px;
+  border-left: 2px solid var(--gold);
+  font-size: 15px;
+  color: var(--silver);
+}
+.sv-landing-text {
+  margin: 20px 0 0;
+  max-width: 40em;
+  font-size: 17px;
+  color: var(--mist);
+}
+.sv-landing-form {
+  margin-top: 48px;
+}
+
+/* A list with gold marks. Not .sv-ticks: on phones that one hides its fourth line for the home page. */
+.sv-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+}
+.sv-points > li,
+.sv-points > div {
+  position: relative;
+  padding: 16px 0 16px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.sv-points > li::before,
+.sv-points > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(16px + 0.75em - 3px);
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+}
+.sv-points dt {
+  font-weight: 600;
+}
+.sv-points dd {
+  margin: 4px 0 0;
+  color: var(--mist);
+}
+
+/* Service cards here are not links. */
+.sv-card-plain:hover {
+  border-color: var(--line);
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .sv-landing .sv-form {
+    margin-top: 32px;
+  }
+  .sv-points,
+  .sv-landing-text {
+    font-size: 16px;
+  }
+}

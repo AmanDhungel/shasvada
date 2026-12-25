@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { australia } from "@/lib/content/australia";
 import { SITE_UPDATED } from "@/lib/content/dates";
+import { landingPages } from "@/lib/content/landing";
 import { posts } from "@/lib/content/posts";
 import { servicePages } from "@/lib/content/services";
 import { caseStudies } from "@/lib/content/work";
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/services"), lastModified: SITE_UPDATED },
     ...servicePages.map((s) => ({ url: url(`/services/${s.slug}`), lastModified: s.updated })),
     { url: url(australia.path), lastModified: australia.updated },
+    ...landingPages.map((p) => ({ url: url(p.path), lastModified: p.updated })),
     { url: url("/work"), lastModified: SITE_UPDATED },
     ...caseStudies.map((c) => ({ url: url(`/work/${c.slug}`), lastModified: c.updated })),
     { url: url("/blog"), lastModified: newestPost || SITE_UPDATED },
