@@ -63,6 +63,9 @@ export default function ServicesIndex() {
               <ServiceCard key={s.slug} s={s} />
             ))}
           </div>
+          <Link href="/australia" className="sv-link" style={{ marginTop: "32px" }}>
+            Based in Australia? See how we work with Australian businesses
+          </Link>
         </div>
       </section>
 

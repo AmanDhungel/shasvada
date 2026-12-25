@@ -26,7 +26,16 @@ export function LogoPanel({ cs, ratio = "16 / 10", priority }: { cs: CaseStudy; 
   );
 }
 
-export function CaseCard({ cs, headingLevel = 3 }: { cs: CaseStudy; headingLevel?: 2 | 3 }) {
+/** `desc` replaces the case study's own summary when a page words it for its readers. */
+export function CaseCard({
+  cs,
+  desc = cs.desc,
+  headingLevel = 3,
+}: {
+  cs: CaseStudy;
+  desc?: string;
+  headingLevel?: 2 | 3;
+}) {
   const H = `h${headingLevel}` as "h2" | "h3";
   return (
     <Link href={`/work/${cs.slug}`} className="sv-card sv-case-card">
@@ -34,7 +43,7 @@ export function CaseCard({ cs, headingLevel = 3 }: { cs: CaseStudy; headingLevel
       <div className="body">
         <span className="sv-tag">{cs.tag}</span>
         <H>{cs.name}</H>
-        <p>{cs.desc}</p>
+        <p>{desc}</p>
         <span className="more">
           Read the {cs.name} case study <ArrowUpRight />
         </span>
@@ -59,13 +68,24 @@ export function PostCard({ post, headingLevel = 3 }: { post: Post; headingLevel?
   );
 }
 
-export function ServiceCard({ s, headingLevel = 3 }: { s: ServicePage; headingLevel?: 2 | 3 }) {
+/** `title` and `desc` replace the service's own name and summary when a page words them for its readers. */
+export function ServiceCard({
+  s,
+  title = s.name,
+  desc = s.lead,
+  headingLevel = 3,
+}: {
+  s: ServicePage;
+  title?: string;
+  desc?: string;
+  headingLevel?: 2 | 3;
+}) {
   const H = `h${headingLevel}` as "h2" | "h3";
   return (
     <Link href={`/services/${s.slug}`} className="sv-card sv-service-card">
       <span className="num">{s.num}</span>
-      <H>{s.name}</H>
-      <p>{s.lead}</p>
+      <H>{title}</H>
+      <p>{desc}</p>
       <span className="more">
         More about {midSentence(s.name)} <ArrowUpRight />
       </span>

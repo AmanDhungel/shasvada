@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CaseCard, LogoPanel } from "@/components/eternal/cards";
 import { ArrowUpRight } from "@/components/eternal/icons";
 import { Breadcrumbs, CtaBand, JsonLd, PageShell } from "@/components/eternal/page-shell";
+import { isAustralianWork } from "@/lib/content/australia";
 import { formatDate } from "@/lib/content/dates";
 import { getServicePage } from "@/lib/content/services";
 import { caseStudies, getCaseStudy } from "@/lib/content/work";
@@ -223,6 +224,13 @@ export default async function CaseStudyPage({ params }: Props) {
           <Link href="/work" className="sv-link" style={{ marginTop: "32px" }}>
             See all {caseStudies.length} case studies
           </Link>
+          {isAustralianWork(cs.slug) ? (
+            <p style={{ margin: "20px 0 0" }}>
+              <Link href="/australia" className="sv-link">
+                More about our work with Australian businesses
+              </Link>
+            </p>
+          ) : null}
         </div>
       </section>
 
