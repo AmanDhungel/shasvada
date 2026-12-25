@@ -26,18 +26,29 @@ const pageLinks: NavLink[] = [
 
 const CTA = { label: "Book a free call", href: "/#book" };
 
+/** Menu text and links for a page that is not in English. */
+export type HeaderText = {
+  home: string;
+  links: NavLink[];
+  cta: { label: string; href: string };
+  menu: string;
+  close: string;
+  nav: string;
+};
+
 /**
  * Sticky header: glass background once scrolled, a reading-progress line, and a menu on phones.
  * On the home page the current section is tracked as you scroll; on other pages pass `current`.
  */
-export function SiteHeader({ current: fixed }: { current?: "services" | "work" | "blog" } = {}) {
-  const home = !fixed;
-  const links = home ? homeLinks : pageLinks;
+export function SiteHeader({ current: fixed, text }: { current?: "services" | "work" | "blog"; text?: HeaderText } = {}) {
+  const home = !fixed && !text;
+  const links = text?.links ?? (home ? homeLinks : pageLinks);
+  const cta = text?.cta ?? CTA;
   const nav = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const [tracked, setTracked] = useState("top");
-  const current = fixed ?? tracked;
+  const current = text ? undefined : (fixed ?? tracked);
 
   useEffect(() => {
     let frame = 0;
@@ -78,8 +89,8 @@ export function SiteHeader({ current: fixed }: { current?: "services" | "work" |
 
   return (
     <div className="sv-header sv-nav">
-      <nav ref={nav} aria-label="Main" className={`sv-navbar${scrolled ? " is-scrolled" : ""}`}>
-        <a href={home ? "/#top" : "/"} aria-label="Shasvada Infotech home" className="sv-brand">
+      <nav ref={nav} aria-label={text?.nav ?? "Main"} className={`sv-navbar${scrolled ? " is-scrolled" : ""}`}>
+        <a href={text?.home ?? (home ? "/#top" : "/")} aria-label={text ? "Shasvada Infotech" : "Shasvada Infotech home"} className="sv-brand">
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo */}
           <img src="/brand/lockup-silver.svg" alt="Shasvada Infotech" width={104} height={26} />
         </a>
@@ -95,8 +106,8 @@ export function SiteHeader({ current: fixed }: { current?: "services" | "work" |
             </a>
           ))}
         </div>
-        <Link href={CTA.href} className="sv-btn sv-navcta sv-d-only">
-          {CTA.label}
+        <Link href={cta.href} className="sv-btn sv-navcta sv-d-only">
+          {cta.label}
         </Link>
         <button
           type="button"
@@ -105,7 +116,7 @@ export function SiteHeader({ current: fixed }: { current?: "services" | "work" |
           aria-controls="sv-menu"
           onClick={() => setMenu((m) => !m)}
         >
-          {menu ? "CLOSE" : "MENU"}
+          {menu ? (text?.close ?? "CLOSE") : (text?.menu ?? "MENU")}
           <span aria-hidden="true" className="bars">
             <span />
             <span />
@@ -121,8 +132,8 @@ export function SiteHeader({ current: fixed }: { current?: "services" | "work" |
               <span>{String(i + 1).padStart(2, "0")}</span>
             </a>
           ))}
-          <Link href={CTA.href} className="sv-btn" onClick={close}>
-            {CTA.label}
+          <Link href={cta.href} className="sv-btn" onClick={close}>
+            {cta.label}
           </Link>
         </div>
       ) : null}
