@@ -8,7 +8,7 @@ The Shasvada Infotech website: Next.js 16 front end and back end, Supabase (Post
 | Contact form | Saves each message to the database and emails it to you, plus a thank-you email to the sender | `src/components/contact-form.tsx`, `src/app/api/contact/route.ts` |
 | Bookings | Cal.com calendar on the home page and on `/book`. A webhook emails you about every booking, reschedule and cancellation. Bookings are not saved in the database | `src/components/cal-embed.tsx`, `src/app/api/webhooks/calcom/route.ts` |
 | Admin inbox | `/admin`: password-protected list of messages, with status buttons | `src/app/admin` |
-| Assistant | The walking robot in the hero and its chat window (scripted answers, no AI costs) | `src/components/agent-chat.tsx`, `src/lib/assistant.ts` |
+| Assistant | The chat window (scripted answers, no AI costs). Its "Send an enquiry" step sends the visitor's details like the contact form does. Nothing else typed there leaves the browser | `src/components/eternal/assistant-dock.tsx`, `src/components/eternal/assistant-enquiry.tsx`, `src/lib/assistant.ts` |
 | Deleting old messages | Once a day, form messages more than 12 months old are deleted for good | `vercel.json`, `src/app/api/cron/delete-old-messages/route.ts` |
 | Privacy page | `/privacy`: what the site collects. Update it when the forms or tools change | `src/lib/content/privacy.ts` |
 | Database schema | `messages` table, and `bookings`, which is no longer filled | `src/lib/db/schema.ts`, SQL in `drizzle/` |
@@ -115,6 +115,7 @@ Variables that start with `NEXT_PUBLIC_` are built into the pages. After changin
 ```
 
 - `services` accepts `ai`, `ai-training`, `website`, `app`, `branding`, `seo`, `social`, `unsure`.
+- `source` is optional: `chat` for enquiries from the chat assistant, otherwise `contact_form`. Chat enquiries are labelled in the email and in `/admin`.
 - Responses: `{ "ok": true }` on success, `422` for a validation error and `429` when rate-limited (5 messages per 10 minutes per visitor).
 
 `POST /api/webhooks/calcom` is called by Cal.com and is signed with `CALCOM_WEBHOOK_SECRET` (`x-cal-signature-256`).

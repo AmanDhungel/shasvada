@@ -89,6 +89,8 @@ export type ContactEmail = {
   email?: string | null;
   services: string[];
   message?: string | null;
+  /** "chat" when it was sent from the chat assistant */
+  source?: string;
 };
 
 export const serviceLabels: Record<string, string> = {
@@ -107,10 +109,12 @@ export const serviceLabels: Record<string, string> = {
 /** Tells the team about a new enquiry. Reply-To is the sender, so "Reply" in your inbox answers them. */
 export async function sendContactNotification(m: ContactEmail): Promise<boolean> {
   const services = m.services.map((s) => serviceLabels[s] ?? s).join(", ");
+  const fromChat = m.source === "chat";
+  const heading = fromChat ? `New chat enquiry from ${m.name}` : `New enquiry from ${m.name}`;
   const waDigits = m.phone.replace(/\D/g, "");
   const waLink = waDigits ? `https://wa.me/${waDigits}` : null;
   const html = layout(
-    `New enquiry from ${m.name}`,
+    heading,
     rows([
       ["Name", m.name],
       ["Business", m.business],
@@ -118,13 +122,15 @@ export async function sendContactNotification(m: ContactEmail): Promise<boolean>
       ["Email", m.email],
       ["Needs", services],
       ["Message", m.message],
+      ["Sent from", fromChat ? "The chat on your website" : null],
     ]) +
       (waLink
         ? `<p style="margin:20px 0 0"><a href="${escapeHtml(waLink)}" style="display:inline-block;background:#2f5fa7;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:10px">Reply on WhatsApp</a></p>`
         : ""),
   );
   const text = [
-    `New enquiry from ${m.name}`,
+    heading,
+    fromChat ? "Sent from: the chat on your website" : "",
     m.business ? `Business: ${m.business}` : "",
     m.phone ? `Phone / WhatsApp: ${m.phone}` : "",
     m.email ? `Email: ${m.email}` : "",
@@ -135,7 +141,7 @@ export async function sendContactNotification(m: ContactEmail): Promise<boolean>
     .join("\n");
   return send({
     to: team(),
-    subject: `New enquiry: ${m.name}${m.business ? ` (${m.business})` : ""}`,
+    subject: `${fromChat ? "New chat enquiry" : "New enquiry"}: ${m.name}${m.business ? ` (${m.business})` : ""}`,
     html,
     text,
     replyTo: m.email || undefined,

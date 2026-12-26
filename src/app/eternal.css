@@ -2883,7 +2883,8 @@ li.is-on .sv-svc-arrow {
   gap: 6px;
   max-width: 92%;
 }
-.sv-msg .acts a {
+.sv-msg .acts a,
+.sv-msg .acts button {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -2893,6 +2894,11 @@ li.is-on .sv-svc-arrow {
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
+}
+.sv-msg .acts button {
+  background: transparent;
+  color: var(--silver);
+  cursor: pointer;
 }
 .sv-typing {
   display: flex;
@@ -2922,12 +2928,17 @@ li.is-on .sv-svc-arrow {
   cursor: pointer;
   white-space: nowrap;
 }
-.sv-chat form {
+.sv-chat .sv-chips .enquire {
+  border-color: var(--mist);
+  color: var(--silver);
+  font-weight: 600;
+}
+.sv-chat-ask {
   display: flex;
   gap: 8px;
   padding: 10px 12px 12px 16px;
 }
-.sv-chat input {
+.sv-chat-ask input {
   flex: 1 1 auto;
   min-width: 0;
   height: 46px;
@@ -2939,7 +2950,7 @@ li.is-on .sv-svc-arrow {
   font-family: var(--f-body);
   font-size: 14px;
 }
-.sv-chat form button {
+.sv-chat-ask button {
   flex: none;
   display: flex;
   align-items: center;
@@ -2951,6 +2962,81 @@ li.is-on .sv-svc-arrow {
   border-radius: 2px;
   color: var(--ink);
   cursor: pointer;
+}
+/* The "Send an enquiry" step, shown in place of the messages. */
+.sv-chat-enquiry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: min(480px, calc(100vh - 210px));
+  max-height: min(480px, calc(100dvh - 210px));
+  overflow-y: auto;
+  padding: 18px 16px 16px;
+}
+.sv-chat-enquiry > * {
+  flex: none;
+}
+.sv-chat-enquiry h3 {
+  margin: 0;
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  outline: none;
+}
+.sv-chat-enquiry .intro {
+  margin: -8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mist);
+}
+.sv-chat-enquiry .sv-field {
+  gap: 4px;
+}
+.sv-chat-enquiry .sv-field input,
+.sv-chat-enquiry .sv-field textarea {
+  height: 42px;
+  font-size: 15px;
+  outline-offset: 0;
+}
+.sv-chat-enquiry .sv-field textarea {
+  height: auto;
+  padding: 8px 2px;
+}
+.sv-chat-enquiry .sv-form-note {
+  margin: 0;
+  font-size: 12px;
+}
+.sv-chat-enquiry .sv-status {
+  margin: 0;
+  font-size: 13px;
+}
+.sv-chat-enquiry .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sv-chat-enquiry .sv-btn {
+  min-height: 46px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.sv-chat-enquiry .back {
+  min-height: 44px;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  color: var(--silver);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sv-chat-enquiry button[disabled] {
+  opacity: 0.7;
+  cursor: wait;
 }
 @media (max-width: 760px) {
   /* Phones: a compact dock that keeps out of the way of the page. */
@@ -3031,6 +3117,7 @@ li.is-on .sv-svc-arrow {
     font-size: 13px;
   }
   .sv-msg .acts a,
+  .sv-msg .acts button,
   .sv-chat .sv-chips button {
     min-height: 32px;
     font-size: 12px;
@@ -3038,16 +3125,29 @@ li.is-on .sv-svc-arrow {
   .sv-chat .sv-chips {
     padding: 8px 12px 2px;
   }
-  .sv-chat form {
+  .sv-chat-ask {
     padding: 8px 8px 10px 12px;
   }
-  .sv-chat input {
+  .sv-chat-ask input {
     height: 40px;
     font-size: 16px; /* 16px stops iOS zooming in on focus */
   }
-  .sv-chat form button {
+  .sv-chat-ask button {
     width: 40px;
     height: 40px;
+  }
+  .sv-chat-enquiry {
+    gap: 14px;
+    max-height: calc(100vh - 150px);
+    max-height: calc(100dvh - 150px);
+    padding: 14px 12px 12px;
+  }
+  .sv-chat-enquiry .sv-field {
+    flex-basis: auto;
+  }
+  .sv-chat-enquiry .sv-field input,
+  .sv-chat-enquiry .sv-field textarea {
+    font-size: 16px;
   }
 }
 
