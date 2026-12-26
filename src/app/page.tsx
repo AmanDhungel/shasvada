@@ -233,7 +233,7 @@ export default function Home() {
               </div>
               <p className="sv-fade" style={v(0, 300)}>
                 Six disciplines, one team, one standard of work. Move across the list to preview each one, or{" "}
-                <Link href="/services">compare all six services</Link>.
+                <Link href="/services">compare all nine services</Link>.
               </p>
             </div>
             <ServiceList items={services} />
