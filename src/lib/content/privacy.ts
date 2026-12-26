@@ -1,6 +1,7 @@
 /**
  * The privacy page. Every statement here should match what the code does:
- * the forms and /api/contact, the Cal.com webhook, the assistant, the intro flag
+ * the forms and /api/contact, the Cal.com webhook, the assistant and its enquiry
+ * step (components/eternal/assistant-enquiry.tsx), the intro flag
  * in sessionStorage and the daily deletion in /api/cron/delete-old-messages.
  * Change this page when any of those change.
  */
@@ -27,7 +28,7 @@ export const privacy = {
     { type: "h2", text: "What we collect" },
     {
       type: "p",
-      text: "**When you send us a message.** We save your name, your email or WhatsApp number, your message, and your business and the services you choose if you add them. We also save the time and the type of browser you used, and on some pages which page you wrote from. To stop misuse, we save a scrambled version of your internet address, not the address itself.",
+      text: "**When you send us a message through a form.** We save your name, your email or WhatsApp number, your message, and your business and the services you choose if you add them. We also save the time and the type of browser you used, and on some pages which page you wrote from. To stop misuse, we save a scrambled version of your internet address, not the address itself.",
     },
     {
       type: "p",
@@ -39,7 +40,11 @@ export const privacy = {
     },
     {
       type: "p",
-      text: "**When you use the chat assistant on our site.** Your questions stay in your browser. We don't receive or save them. If you tap a WhatsApp button in the chat, your question may be copied into the WhatsApp message.",
+      text: "**When you use the chat assistant on our site.** The chat answers your questions in your browser. We don't receive or save them unless you send them to us yourself. If you tap a WhatsApp button in the chat, your question may be copied into the WhatsApp message.",
+    },
+    {
+      type: "p",
+      text: "**When you send us an enquiry from the chat.** The chat shows you a short form with your name, your email or WhatsApp number, and your enquiry. We fill in the enquiry with the questions you asked in that chat, and you can change or remove them. Nothing is sent until you press Send enquiry. Then we save what the form shows, along with the time, the type of browser you used and a scrambled version of your internet address, as we do for our other forms.",
     },
     { type: "h2", text: "Cookies and similar storage" },
     {
@@ -49,7 +54,10 @@ export const privacy = {
     { type: "h2", text: "Why we use your details" },
     {
       type: "ul",
-      items: ["To answer you, arrange a call and prepare a quote", "To keep the form working and stop misuse"],
+      items: [
+        "To answer you, arrange a call and prepare a quote",
+        "To keep the forms and the chat working and stop misuse",
+      ],
     },
     { type: "p", text: "We don't sell your details, and we don't add you to a marketing list unless you ask us to." },
     { type: "h2", text: "Who handles them for us" },
@@ -57,7 +65,7 @@ export const privacy = {
       type: "ul",
       items: [
         "**Vercel** runs the website",
-        "**Supabase** stores the messages sent through our forms",
+        "**Supabase** stores the messages sent through our forms and the chat",
         "**Resend** sends the site's emails",
         "**Google** receives enquiries in our Gmail inbox",
         "**Cal.com** takes call bookings",
@@ -71,7 +79,7 @@ export const privacy = {
     { type: "h2", text: "How long we keep them" },
     {
       type: "p",
-      text: "Our website deletes each message sent through a form once it is 12 months old. The copy in our email inbox isn't deleted automatically, but you can ask us to delete it. If you become a client, we keep what we need for the work and for our records.",
+      text: "Our website deletes each message sent through a form or the chat once it is 12 months old. The copy in our email inbox isn't deleted automatically, but you can ask us to delete it. If you become a client, we keep what we need for the work and for our records.",
     },
     { type: "h2", text: "What you can ask us" },
     {
