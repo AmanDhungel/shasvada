@@ -110,6 +110,8 @@ export const zh: LocalizedLanding = {
       needName: "请填写您的姓名。",
       needContact: "请填写邮箱或WhatsApp号码。",
       needMessage: "请告诉我们您的需求。",
+      consent: "提交即表示您同意我们使用这些信息来回复您。",
+      privacy: "隐私说明（英文）",
       sent: "谢谢。我们会用英语回复，通常在一个工作日内。",
       failed: "消息未能发送，请通过WhatsApp联系我们。",
     },

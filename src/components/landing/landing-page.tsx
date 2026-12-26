@@ -261,6 +261,9 @@ export function LocalizedLandingPage({ page }: { page: LocalizedLanding }) {
             <span className="item" lang="en">
               {site.address}
             </span>
+            <Link href="/privacy" hrefLang="en">
+              {ui.form.privacy}
+            </Link>
           </div>
         </div>
         <LanguageLinks label={ui.languages} current={page.code} />

@@ -2239,6 +2239,18 @@ li.is-on .sv-svc-arrow {
   border-color: var(--silver);
   color: var(--ink);
 }
+.sv-form-note {
+  margin: 28px 0 0;
+  max-width: 44em;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mist);
+}
+.sv-form-note a {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
 .sv-form-actions {
   display: flex;
   flex-wrap: wrap;

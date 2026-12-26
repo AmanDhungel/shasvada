@@ -3,6 +3,7 @@ import { australia } from "@/lib/content/australia";
 import { SERVICES_UPDATED, SITE_UPDATED } from "@/lib/content/dates";
 import { landingPages } from "@/lib/content/landing";
 import { posts } from "@/lib/content/posts";
+import { privacy } from "@/lib/content/privacy";
 import { servicePages } from "@/lib/content/services";
 import { caseStudies } from "@/lib/content/work";
 import { site } from "@/lib/site";
@@ -21,5 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...caseStudies.map((c) => ({ url: url(`/work/${c.slug}`), lastModified: c.updated })),
     { url: url("/blog"), lastModified: newestPost || SITE_UPDATED },
     ...posts.map((p) => ({ url: url(`/blog/${p.slug}`), lastModified: p.updated })),
+    { url: url(privacy.path), lastModified: privacy.updated },
   ];
 }

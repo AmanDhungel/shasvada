@@ -59,6 +59,10 @@ export type LandingUi = {
     needName: string;
     needContact: string;
     needMessage: string;
+    /** Shown above the send button: what we use the details for. */
+    consent: string;
+    /** Link to the privacy page, which is in English. */
+    privacy: string;
     sent: string;
     failed: string;
   };

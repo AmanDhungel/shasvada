@@ -40,7 +40,7 @@ export type HeaderText = {
  * Sticky header: glass background once scrolled, a reading-progress line, and a menu on phones.
  * On the home page the current section is tracked as you scroll; on other pages pass `current`.
  */
-export function SiteHeader({ current: fixed, text }: { current?: "services" | "work" | "blog"; text?: HeaderText } = {}) {
+export function SiteHeader({ current: fixed, text }: { current?: "services" | "work" | "blog" | "privacy"; text?: HeaderText } = {}) {
   const home = !fixed && !text;
   const links = text?.links ?? (home ? homeLinks : pageLinks);
   const cta = text?.cta ?? CTA;

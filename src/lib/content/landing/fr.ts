@@ -142,6 +142,8 @@ export const fr: LocalizedLanding = {
       needName: "Veuillez indiquer votre nom.",
       needContact: "Veuillez indiquer un e-mail ou un numéro WhatsApp.",
       needMessage: "Veuillez décrire votre besoin.",
+      consent: "En envoyant ce message, vous acceptez que nous utilisions ces informations pour vous répondre.",
+      privacy: "Politique de confidentialité (en anglais)",
       sent: "Merci. Nous vous répondrons en anglais, en général sous un jour ouvré.",
       failed: "Votre message n'a pas pu être envoyé. Écrivez-nous sur WhatsApp.",
     },

@@ -57,6 +57,7 @@ export function SiteFooter({ updated = SITE_UPDATED, reveal = true }: { updated?
           <Link href="/australia">Australia</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/#contact">Contact</Link>
+          <Link href="/privacy">Privacy</Link>
         </nav>
         <nav aria-label="Services" className="wide">
           <span className="sv-label">SERVICES</span>

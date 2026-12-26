@@ -40,7 +40,7 @@ export function PageShell({
   updated,
   children,
 }: {
-  current: "services" | "work" | "blog";
+  current: "services" | "work" | "blog" | "privacy";
   updated?: string;
   children: React.ReactNode;
 }) {

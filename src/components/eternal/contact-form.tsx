@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { formServices } from "@/lib/landing";
 import { site } from "@/lib/site";
@@ -203,6 +204,10 @@ export function ContactForm() {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
+      <p className="sv-form-note">
+        By sending this, you agree that we can use these details to reply to you. Read our{" "}
+        <Link href="/privacy">privacy page</Link>.
+      </p>
       <div className="sv-form-actions">
         <button type="submit" className="sv-btn" disabled={pending}>
           {pending ? "Sending…" : "Send message"}
