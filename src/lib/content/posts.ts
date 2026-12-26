@@ -241,7 +241,7 @@ export const posts: Post[] = [
       },
       {
         type: "note",
-        text: "We set up and improve Google Business Profiles as part of our [SEO and social media](/services/seo-social-media) work. [Book a free call](/#book) and we will look at yours with you.",
+        text: "We set up and improve Google Business Profiles as part of our [SEO and Google Maps](/services/seo-social-media) work. [Book a free call](/#book) and we will look at yours with you.",
       },
     ],
     services: ["seo-social-media"],

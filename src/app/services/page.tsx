@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ServiceCard } from "@/components/eternal/cards";
 import { ArrowUpRight } from "@/components/eternal/icons";
 import { Breadcrumbs, CtaBand, JsonLd, PageShell } from "@/components/eternal/page-shell";
-import { formatDate, SITE_UPDATED } from "@/lib/content/dates";
+import { formatDate, SERVICES_UPDATED } from "@/lib/content/dates";
 import { servicePages } from "@/lib/content/services";
 import { stats } from "@/lib/content/work";
 import { breadcrumbs } from "@/lib/jsonld";
@@ -12,7 +12,7 @@ import "../eternal.css";
 
 const title = "Services: AI automation, websites, apps, branding and SEO in Nepal";
 const description =
-  "Six services from one team in Bhaktapur, Kathmandu Valley: AI automation, web development, app and software development, branding and UI/UX, SEO and social media, and hosting and support.";
+  "Nine services from one team in Bhaktapur, Kathmandu Valley: AI automation and training, websites, apps, branding, SEO, social media, and hosting.";
 
 export const metadata: Metadata = {
   title,
@@ -27,7 +27,7 @@ export default function ServicesIndex() {
     { name: "Services", path: "/services" },
   ];
   return (
-    <PageShell current="services">
+    <PageShell current="services" updated={SERVICES_UPDATED}>
       <JsonLd data={breadcrumbs(crumbs)} />
       <section className="sv-page-hero">
         <div aria-hidden="true" className="sv-hero-grid sv-amb-grid" />
@@ -36,7 +36,7 @@ export default function ServicesIndex() {
           <p className="sv-kicker">SERVICES · ONE VISION, MULTIPLE CAPABILITIES</p>
           <h1>AI automation, websites, apps, branding and SEO for businesses in Nepal</h1>
           <p className="lead">
-            Six services from one team in Bhaktapur, Kathmandu Valley, so a good idea is not lost between suppliers. We
+            Nine services from one team in Bhaktapur, Kathmandu Valley, so a good idea is not lost between suppliers. We
             have launched {stats.launched} websites and platforms for {stats.brands} brands in Nepal, Australia and the US.
           </p>
           <div className="ctas">
@@ -48,7 +48,7 @@ export default function ServicesIndex() {
             </Link>
           </div>
           <p className="sv-updated">
-            Updated <time dateTime={SITE_UPDATED}>{formatDate(SITE_UPDATED)}</time>
+            Updated <time dateTime={SERVICES_UPDATED}>{formatDate(SERVICES_UPDATED)}</time>
           </p>
         </div>
       </section>
@@ -56,7 +56,7 @@ export default function ServicesIndex() {
       <section className="sv-section sv-bg-navy" aria-labelledby="all">
         <div className="sv-inner">
           <h2 id="all" className="sv-sec-title">
-            Our six services
+            Our nine services
           </h2>
           <div className="sv-grid-cards sv-grid-3">
             {servicePages.map((s) => (

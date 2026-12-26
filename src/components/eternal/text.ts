@@ -1,5 +1,4 @@
-/** "Web development" -> "web development", but "AI automation" and "SEO and..." keep their capitals. */
+/** "Web development" -> "web development", but "AI automation", "AI-powered..." and "SEO and..." keep their capitals. */
 export function midSentence(name: string): string {
-  const first = name.split(" ")[0];
-  return first === first.toUpperCase() ? name : name.charAt(0).toLowerCase() + name.slice(1);
+  return /^[A-Z]{2}/.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1);
 }
