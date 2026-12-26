@@ -6,10 +6,12 @@ The Shasvada Infotech website: Next.js 16 front end and back end, Supabase (Post
 | --- | --- | --- |
 | Pages | Home, Services, Work, the What's Happening Australia case study, Contact, Book, 404 | `src/app/**/page.tsx` |
 | Contact form | Saves each message to the database and emails it to you, plus a thank-you email to the sender | `src/components/contact-form.tsx`, `src/app/api/contact/route.ts` |
-| Bookings | Cal.com calendar on the home page and on `/book`. A webhook saves every booking, reschedule and cancellation | `src/components/cal-embed.tsx`, `src/app/api/webhooks/calcom/route.ts` |
-| Admin inbox | `/admin`: password-protected list of messages and bookings, with status buttons | `src/app/admin` |
+| Bookings | Cal.com calendar on the home page and on `/book`. A webhook emails you about every booking, reschedule and cancellation. Bookings are not saved in the database | `src/components/cal-embed.tsx`, `src/app/api/webhooks/calcom/route.ts` |
+| Admin inbox | `/admin`: password-protected list of messages, with status buttons | `src/app/admin` |
 | Assistant | The walking robot in the hero and its chat window (scripted answers, no AI costs) | `src/components/agent-chat.tsx`, `src/lib/assistant.ts` |
-| Database schema | `messages` and `bookings` tables | `src/lib/db/schema.ts`, SQL in `drizzle/` |
+| Deleting old messages | Once a day, form messages more than 12 months old are deleted for good | `vercel.json`, `src/app/api/cron/delete-old-messages/route.ts` |
+| Privacy page | `/privacy`: what the site collects. Update it when the forms or tools change | `src/lib/content/privacy.ts` |
+| Database schema | `messages` table, and `bookings`, which is no longer filled | `src/lib/db/schema.ts`, SQL in `drizzle/` |
 | Settings | WhatsApp number, email, Cal.com link, social links (all from environment variables) | `src/lib/site.ts`, `.env.example` |
 
 The WhatsApp number is **9740856998** (`NEXT_PUBLIC_WHATSAPP_NUMBER=9779740856998`). To change it later, update that variable in Vercel and redeploy. You don't need to edit any code.
@@ -58,7 +60,7 @@ Messages are saved first and emailed after the reply to the visitor, so a slow e
 
 1. At [cal.com](https://cal.com), create an event type, e.g. "Free consultation", 30 minutes, with Google Meet or a phone call as the location. Add a **phone number** question to the booking form so you can reach people on WhatsApp.
 2. Set `NEXT_PUBLIC_CALCOM_LINK` to the part after `cal.com/`, e.g. `shasvada/free-consultation`.
-3. Set up the webhook so bookings are saved to your database:
+3. Set up the webhook so the site emails you about bookings:
    1. Go to Cal.com → **Settings → Developer → Webhooks → New**.
    2. Subscriber URL: `https://YOUR-DOMAIN/api/webhooks/calcom`
    3. Secret: any long random string. Put the same value in `CALCOM_WEBHOOK_SECRET`.
@@ -73,7 +75,7 @@ Cal.com sends the confirmation and reminder emails to your visitor. The site als
 2. Set `ADMIN_SESSION_SECRET` to at least 32 random characters. You can generate one with `openssl rand -hex 32`.
 3. Open `/admin`.
 
-You'll see the messages and bookings, a WhatsApp link for each person, and buttons to mark items replied, archived, completed and so on. Sessions last 7 days.
+You'll see the messages, a WhatsApp link for each person, and buttons to mark them replied or archived. Sessions last 7 days.
 
 ## 6. Deploy on Vercel
 
@@ -116,6 +118,8 @@ Variables that start with `NEXT_PUBLIC_` are built into the pages. After changin
 - Responses: `{ "ok": true }` on success, `422` for a validation error and `429` when rate-limited (5 messages per 10 minutes per visitor).
 
 `POST /api/webhooks/calcom` is called by Cal.com and is signed with `CALCOM_WEBHOOK_SECRET` (`x-cal-signature-256`).
+
+`GET /api/cron/delete-old-messages` is called once a day by Vercel (see `vercel.json`) and deletes form messages more than 12 months old. If you set `CRON_SECRET` in Vercel, only Vercel can call it.
 
 ## Notes
 

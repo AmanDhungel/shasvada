@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ldJson } from "@/lib/jsonld";
 import { AssistantDock } from "./assistant-dock";
 import { PageReady } from "./page-ready";
-import { PoptinPixel } from "./poptin";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
@@ -47,7 +46,6 @@ export function PageShell({
   return (
     <div id="top" className="sv-root sv-page">
       <PageReady />
-      <PoptinPixel />
       <AssistantDock />
       <SiteHeader current={current} />
       <main>{children}</main>

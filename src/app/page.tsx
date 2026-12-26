@@ -8,7 +8,6 @@ import { EternalStage } from "@/components/eternal/eternal-stage";
 import { MagnetLink, TypedHeadline } from "@/components/eternal/hero-bits";
 import { ArrowDown, ArrowUpRight } from "@/components/eternal/icons";
 import { MotionDirector } from "@/components/eternal/motion-director";
-import { PoptinPixel } from "@/components/eternal/poptin";
 import { CountUp, ProcessTrack, ServiceList, WorkSwipe } from "@/components/eternal/section-bits";
 import { SiteHeader } from "@/components/eternal/site-header";
 import { PostCard } from "@/components/eternal/cards";
@@ -62,7 +61,6 @@ export default function Home() {
       </svg>
       <JsonLd data={[organization(), website()]} />
       <MotionDirector />
-      <PoptinPixel />
       <AssistantDock />
       <SiteHeader />
 

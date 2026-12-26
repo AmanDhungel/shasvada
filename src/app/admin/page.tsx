@@ -144,19 +144,19 @@ async function Inbox() {
     <>
       <section style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
         <Stat label="New messages" value={fresh} />
-        <Stat label="Upcoming consultations" value={upcoming} />
+        {bookings.length ? <Stat label="Upcoming consultations" value={upcoming} /> : null}
         <Stat label="Messages (last 100)" value={messages.length} />
       </section>
 
-      <section style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-        <h2 style={h2}>Consultations</h2>
-        {bookings.length === 0 ? (
-          <Empty text="No bookings yet. They appear here when someone books through Cal.com." />
-        ) : null}
-        {bookings.map((b) => (
-          <BookingCard key={b.id} b={b} />
-        ))}
-      </section>
+      {/* Bookings are no longer saved here. This shows any that were saved before. */}
+      {bookings.length ? (
+        <section style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+          <h2 style={h2}>Consultations</h2>
+          {bookings.map((b) => (
+            <BookingCard key={b.id} b={b} />
+          ))}
+        </section>
+      ) : null}
 
       <section style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
         <h2 style={h2}>Messages</h2>

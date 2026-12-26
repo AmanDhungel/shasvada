@@ -10,7 +10,7 @@ import { boolean, index, jsonb, pgEnum, pgTable, text, timestamp, uuid } from "d
 export const messageStatus = pgEnum("message_status", ["new", "replied", "archived"]);
 export const bookingStatus = pgEnum("booking_status", ["booked", "rescheduled", "cancelled", "completed", "no_show"]);
 
-/** Messages sent from the contact form. */
+/** Messages sent from the contact form. Deleted at 12 months old by /api/cron/delete-old-messages. */
 export const messages = pgTable(
   "messages",
   {
@@ -33,7 +33,7 @@ export const messages = pgTable(
   (t) => [index("messages_created_at_idx").on(t.createdAt), index("messages_ip_hash_idx").on(t.ipHash, t.createdAt)],
 ).enableRLS();
 
-/** Consultations booked through Cal.com (filled by the Cal.com webhook). */
+/** Consultations booked through Cal.com. No longer filled: the webhook only emails the team. Older rows stay. */
 export const bookings = pgTable(
   "bookings",
   {

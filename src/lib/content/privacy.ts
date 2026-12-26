@@ -1,40 +1,12 @@
 /**
  * The privacy page. Every statement here should match what the code does:
- * the forms and /api/contact, the Cal.com webhook, the assistant, Poptin and
- * the intro flag in sessionStorage. Change this page when any of those change.
+ * the forms and /api/contact, the Cal.com webhook, the assistant, the intro flag
+ * in sessionStorage and the daily deletion in /api/cron/delete-old-messages.
+ * Change this page when any of those change.
  */
 
 import type { Block } from "./posts";
 import { site } from "../site";
-
-/**
- * Facts the code can't show. An empty one appears on the page as "[Confirm n]",
- * and the live site refuses to build until all of them are filled in.
- */
-const facts = {
-  /** 1. Registered company name and registration number. */
-  registeredAs: "",
-  /** 2. A sentence saying whether Cal.com bookings are also saved in our database. */
-  bookings: "",
-  /** 3. A sentence saying what the Poptin pop-up asks for and where sign-ups go. */
-  popup: "",
-  /** 4. A sentence on selling details and marketing lists. */
-  marketing: "",
-  /** 5. Database company, and the country it stores messages in. */
-  database: "",
-  databaseCountry: "",
-  /** 6. How long enquiries are kept, e.g. "12 months". Nothing deletes them automatically. */
-  keepFor: "",
-  /** 7. How soon we answer a request about someone's details, e.g. "30 days". */
-  answerWithin: "",
-};
-
-const blank = Object.values(facts).some((v) => !v);
-if (blank && process.env.VERCEL_ENV === "production") {
-  throw new Error("The privacy page has facts to confirm. Fill them in, in src/lib/content/privacy.ts.");
-}
-
-const fact = (n: number, what: string, value: string) => value || `**[Confirm ${n}: ${what}]**`;
 
 const EMAIL = "shasvada@shasvada.com";
 
@@ -50,7 +22,7 @@ export const privacy = {
     { type: "h2", text: "Who we are" },
     {
       type: "p",
-      text: `Shasvada Infotech is run by ${fact(1, "registered name and number", facts.registeredAs)}. Our address is ${site.address}, and our WhatsApp number is ${site.whatsapp.display}. For anything about your details, email [${EMAIL}](mailto:${EMAIL}).`,
+      text: `This website is run by Shasvada Infotech. Our address is ${site.address}, and our WhatsApp number is ${site.whatsapp.display}. For anything about your details, email [${EMAIL}](mailto:${EMAIL}).`,
     },
     { type: "h2", text: "What we collect" },
     {
@@ -59,7 +31,7 @@ export const privacy = {
     },
     {
       type: "p",
-      text: `**When you book a call.** You book on Cal.com, which collects the details you enter there and emails you a confirmation. ${fact(2, "whether bookings are also saved in our database", facts.bookings)}`,
+      text: "**When you book a call.** You book on Cal.com, which collects the details you enter there and emails you a confirmation. We get your booking from Cal.com and by email, and we don't save it in our website's database.",
     },
     {
       type: "p",
@@ -69,51 +41,42 @@ export const privacy = {
       type: "p",
       text: "**When you use the chat assistant on our site.** Your questions stay in your browser. We don't receive or save them. If you tap a WhatsApp button in the chat, your question may be copied into the WhatsApp message.",
     },
-    {
-      type: "p",
-      text: `**When you look around our English pages.** We use a pop-up tool called Poptin. Poptin says it collects the pages you visit, links you click, mouse movements, text that isn't sensitive, your internet address, the page you came from, and your device and browser. ${fact(3, "what the pop-up asks for and where sign-ups go", facts.popup)}`,
-    },
     { type: "h2", text: "Cookies and similar storage" },
     {
       type: "p",
-      text: "Our own pages set no cookies for visitors. They keep one note in your browser that the opening animation has played, and it goes when you close the tab. Poptin sets cookies, for example to remember that you closed a pop-up or signed up. We don't use Google Analytics or advertising tags on this site.",
+      text: "This website sets no cookies for visitors. It keeps one note in your browser that the opening animation has played, and the note goes when you close the tab. We don't use Google Analytics, advertising tags or other tracking tools.",
     },
     { type: "h2", text: "Why we use your details" },
     {
       type: "ul",
-      items: [
-        "To answer you, arrange a call and prepare a quote",
-        "To keep the form working and stop misuse",
-        "To show pop-ups on our English pages",
-      ],
+      items: ["To answer you, arrange a call and prepare a quote", "To keep the form working and stop misuse"],
     },
-    { type: "p", text: fact(4, "whether we sell details or add people to a marketing list", facts.marketing) },
+    { type: "p", text: "We don't sell your details, and we don't add you to a marketing list unless you ask us to." },
     { type: "h2", text: "Who handles them for us" },
     {
       type: "ul",
       items: [
         "**Vercel** runs the website",
-        `${facts.database ? `**${facts.database}**` : fact(5, "database company", "")} stores messages`,
+        "**Supabase** stores the messages sent through our forms",
         "**Resend** sends the site's emails",
         "**Google** receives enquiries in our Gmail inbox",
         "**Cal.com** takes call bookings",
         "**WhatsApp** carries messages you send us there",
-        "**Poptin** shows pop-ups on our English pages",
       ],
     },
     {
       type: "p",
-      text: `These companies may keep information outside your own country. Our messages are stored in ${fact(5, "country", facts.databaseCountry)}.`,
+      text: "These companies may keep information outside your country and ours.",
     },
     { type: "h2", text: "How long we keep them" },
     {
       type: "p",
-      text: `We delete enquiries that don't become a project after ${fact(6, "how long", facts.keepFor)}. If you become a client, we keep what we need for the work and for our records.`,
+      text: "Our website deletes each message sent through a form once it is 12 months old. The copy in our email inbox isn't deleted automatically, but you can ask us to delete it. If you become a client, we keep what we need for the work and for our records.",
     },
     { type: "h2", text: "What you can ask us" },
     {
       type: "p",
-      text: `You can ask for a copy of the details we hold about you, ask us to correct them, or ask us to delete them. Email us and we'll answer within ${fact(7, "how soon", facts.answerWithin)}.`,
+      text: "You can ask for a copy of the details we hold about you, ask us to correct them, or ask us to delete them. Email us, and we usually reply within 12 hours.",
     },
     {
       type: "p",
