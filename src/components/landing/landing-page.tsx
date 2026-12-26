@@ -205,7 +205,7 @@ export function EnglishLanding({ page }: { page: LandingPage }) {
 
 /**
  * A page in another language: header, form and footer are in that language too.
- * The chat assistant and the pop-up tool are left out because they only speak English.
+ * The chat assistant is left out because it only speaks English.
  */
 export function LocalizedLandingPage({ page }: { page: LocalizedLanding }) {
   const { ui } = page;
@@ -261,6 +261,9 @@ export function LocalizedLandingPage({ page }: { page: LocalizedLanding }) {
             <span className="item" lang="en">
               {site.address}
             </span>
+            <Link href="/privacy" hrefLang="en">
+              {ui.form.privacy}
+            </Link>
           </div>
         </div>
         <LanguageLinks label={ui.languages} current={page.code} />

@@ -121,6 +121,8 @@ export const ja: LocalizedLanding = {
       needName: "お名前を入力してください。",
       needContact: "メールアドレスまたはWhatsApp番号を入力してください。",
       needMessage: "ご依頼内容を入力してください。",
+      consent: "送信すると、ご返信のためにこれらの情報を使用することに同意したものとみなされます。",
+      privacy: "プライバシーについて（英語）",
       sent: "ありがとうございます。通常1営業日以内に英語でご返信します。",
       failed: "送信できませんでした。WhatsAppでお問い合わせください。",
     },

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { ArrowRight } from "@/components/eternal/icons";
 import type { LandingUi } from "@/lib/content/landing/types";
@@ -114,6 +115,12 @@ export function LandingForm({ t, source, whatsapp }: { t: LandingUi["form"]; sou
       <div aria-hidden="true" className="sv-hp">
         <input type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
+      <p className="sv-form-note">
+        {t.consent}{" "}
+        <Link href="/privacy" hrefLang="en">
+          {t.privacy}
+        </Link>
+      </p>
       <div className="sv-form-actions">
         <button type="submit" className="sv-btn" disabled={pending}>
           {pending ? t.sending : t.send}
