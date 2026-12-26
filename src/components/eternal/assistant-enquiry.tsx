@@ -31,9 +31,14 @@ export function AssistantEnquiry({
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const failure = useRef<HTMLParagraphElement>(null);
 
   // Focus the heading, not a field, so a phone's keyboard doesn't cover the form.
   useEffect(() => heading.current?.focus(), []);
+  // The form scrolls on small screens, so bring the message into view.
+  useEffect(() => {
+    if (failed) failure.current?.scrollIntoView({ block: "nearest" });
+  }, [failed]);
 
   const set = (key: keyof Enquiry) => (e: { target: { value: string } }) =>
     onChange({ ...value, [key]: e.target.value });
@@ -153,7 +158,7 @@ export function AssistantEnquiry({
         .
       </p>
       {failed ? (
-        <p role="alert" className="sv-status is-warn">
+        <p ref={failure} role="alert" className="sv-status is-warn">
           {failed}
         </p>
       ) : null}

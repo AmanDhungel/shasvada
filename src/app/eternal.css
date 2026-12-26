@@ -2969,8 +2969,9 @@ li.is-on .sv-svc-arrow {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-height: min(480px, calc(100vh - 210px));
-  max-height: min(480px, calc(100dvh - 210px));
+  box-sizing: border-box;
+  max-height: min(530px, calc(100vh - 190px));
+  max-height: min(530px, calc(100dvh - 190px));
   overflow-y: auto;
   padding: 18px 16px 16px;
 }
@@ -2983,6 +2984,9 @@ li.is-on .sv-svc-arrow {
   font-weight: 700;
   font-size: 18px;
   line-height: 1.2;
+}
+/* Focused by script only, to start screen readers at the top of the step. */
+.sv-chat-enquiry h3:focus-visible {
   outline: none;
 }
 .sv-chat-enquiry .intro {
@@ -3138,8 +3142,8 @@ li.is-on .sv-svc-arrow {
   }
   .sv-chat-enquiry {
     gap: 14px;
-    max-height: calc(100vh - 150px);
-    max-height: calc(100dvh - 150px);
+    max-height: calc(100vh - 148px);
+    max-height: calc(100dvh - 148px);
     padding: 14px 12px 12px;
   }
   .sv-chat-enquiry .sv-field {

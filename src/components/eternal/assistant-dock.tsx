@@ -30,6 +30,8 @@ export function AssistantDock() {
   const [enquiry, setEnquiry] = useState<Enquiry>(emptyEnquiry);
   /** The questions last copied into the enquiry, to tell whether the visitor has edited them since. */
   const copied = useRef("");
+  /** How many chat messages came before the last enquiry sent, so its questions aren't filled in again. */
+  const alreadySent = useRef(0);
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const reply = useRef(0);
@@ -89,6 +91,7 @@ export function AssistantDock() {
   /** Opens the enquiry step with the visitor's own questions filled in, unless they have written their own text. */
   const startEnquiry = () => {
     const asked = msgs
+      .slice(alreadySent.current)
       .filter((m) => m.from === "user")
       .map((m) => m.text)
       .join("\n")
@@ -103,6 +106,7 @@ export function AssistantDock() {
   const onEnquirySent = () => {
     const first = enquiry.name.trim().split(/\s+/)[0];
     copied.current = "";
+    alreadySent.current = msgs.length;
     setEnquiry(emptyEnquiry);
     setView("chat");
     // Added after the chat is back on screen, so screen readers announce it.
