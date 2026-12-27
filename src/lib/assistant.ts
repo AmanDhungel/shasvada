@@ -4,14 +4,20 @@ import { site } from "@/lib/site";
  * The on-page assistant's answers. It is a scripted keyword bot (no AI API,
  * no cost, works offline). Swap `answer` for a call to an AI endpoint later if
  * you want free-form answers.
+ *
+ * Questions are answered in the browser and never sent to us. Only the
+ * "Send an enquiry" step sends anything (components/eternal/assistant-enquiry.tsx).
  */
 
-export type AssistantAction = {
-  label: string;
-  href: string;
-  /** close the chat when followed (in-page links) */
-  close?: boolean;
-};
+export type AssistantAction =
+  | {
+      label: string;
+      href: string;
+      /** close the chat when followed (in-page links) */
+      close?: boolean;
+    }
+  /** opens the "Send an enquiry" step in the chat */
+  | { label: string; enquiry: true };
 export type AssistantAnswer = { text: string; actions?: AssistantAction[] };
 
 export const assistantWelcome =
@@ -37,11 +43,24 @@ export function answer(question: string): AssistantAnswer {
   // Full paths, so the links work from every page, not just home.
   const go = (label: string, href: string): AssistantAction => ({ label, href, close: true });
   const book = go("Book a free consultation", "/#book");
+  const enquire: AssistantAction = { label: "Send an enquiry", enquiry: true };
+
+  // A phone number or email typed into the chat reaches nobody, so say so and offer the step that does.
+  if (/\S@\S+\.\S/.test(q) || /(?:\d[\s().-]*){9,}/.test(q))
+    return {
+      text: "Your details haven't reached our team yet, because what you type here stays in your browser.\nTo have us contact you, press Send an enquiry, check the form and send it.",
+      actions: [enquire],
+    };
 
   if (/thank|thanks|dhanyabad/.test(c)) return { text: "You're welcome! Anything else I can help you with?" };
   if (/\b(hi|hello|hey|namaste|namaskar)\b/.test(c) && c.length < 24)
     return {
       text: "Namaste! I'm the Shasvada assistant. Ask me about AI for your business, websites, apps, marketing, prices or booking a free consultation.",
+    };
+  if (/enquir|inquir|\bquote|quotation|call ?back|leave (a|my|you|our) |get back to me/.test(c))
+    return {
+      text: "Of course. Press Send an enquiry and leave your name, your WhatsApp number or email, and what you need. A real person will reply.",
+      actions: [enquire, book],
     };
   if (/\bai\b|artificial|chatgpt|\bgpt\b|claude|gemini|automat|chatbot|machine learning/.test(c))
     return {
@@ -55,8 +74,8 @@ export function answer(question: string): AssistantAnswer {
     };
   if (/price|cost|how much|budget|charge|\brate|\bfee|\bnpr\b|\brs\b|cheap|expensive/.test(c))
     return {
-      text: "Every project is different, so you get a clear price and timeline before any work starts.\nThe quickest way to a quote is a free 30-minute consultation.",
-      actions: [book],
+      text: "Every project is different, so you get a clear price and timeline before any work starts.\nThe quickest way to a quote is a free 30-minute consultation, or send us an enquiry and we'll reply.",
+      actions: [book, enquire],
     };
   if (/book|consult|meeting|appointment|schedule|call me|talk to/.test(c))
     return {
@@ -80,7 +99,11 @@ export function answer(question: string): AssistantAnswer {
   if (/contact|whatsapp|phone|number|email|reach/.test(c))
     return {
       text: `WhatsApp or call us on ${wa}. It's the fastest way to reach us.${site.email ? `\nYou can also email ${site.email}.` : ""}`,
-      actions: [WA("Hi Shasvada!"), ...(site.email ? [{ label: "Send an email", href: `mailto:${site.email}` }] : [])],
+      actions: [
+        WA("Hi Shasvada!"),
+        enquire,
+        ...(site.email ? [{ label: "Send an email", href: `mailto:${site.email}` }] : []),
+      ],
     };
   if (/seo|google|rank|search|maps/.test(c))
     return {
@@ -117,7 +140,7 @@ export function answer(question: string): AssistantAnswer {
       text: "Shasvada Infotech is an AI, software and marketing company from Bhaktapur, Nepal. We help businesses use AI, build their websites and apps, and grow them online.",
     };
   return {
-    text: `Good question! I don't have the answer to that one yet.\nMessage us on WhatsApp at ${wa} and a real person will reply, or book a free consultation.`,
-    actions: [WA(`Hi Shasvada, ${q}`)],
+    text: `Good question! I don't have the answer to that one yet.\nSend it to us as an enquiry, or message us on WhatsApp at ${wa}, and a real person will reply.`,
+    actions: [enquire, WA(`Hi Shasvada, ${q}`)],
   };
 }

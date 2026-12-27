@@ -230,6 +230,9 @@ function MessageCard({ m }: { m: Message }) {
         <strong style={{ fontSize: "17px" }}>{m.name}</strong>
         {m.business ? <span style={{ color: "#4a5068" }}>{m.business}</span> : null}
         <span style={pill(bg, fg)}>{m.status}</span>
+        {m.source === "chat" ? (
+          <span style={{ ...pill("#ebe3d6", "#041846"), textTransform: "none" }}>From the website chat</span>
+        ) : null}
         <span style={{ marginLeft: "auto", fontSize: "13px", color: "#4a5068" }}>{fmt(m.createdAt)}</span>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 16px", fontSize: "15px" }}>

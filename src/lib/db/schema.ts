@@ -10,7 +10,7 @@ import { boolean, index, jsonb, pgEnum, pgTable, text, timestamp, uuid } from "d
 export const messageStatus = pgEnum("message_status", ["new", "replied", "archived"]);
 export const bookingStatus = pgEnum("booking_status", ["booked", "rescheduled", "cancelled", "completed", "no_show"]);
 
-/** Messages sent from the contact form. Deleted at 12 months old by /api/cron/delete-old-messages. */
+/** Messages sent from the contact form or the chat. Deleted at 12 months old by /api/cron/delete-old-messages. */
 export const messages = pgTable(
   "messages",
   {
@@ -22,6 +22,7 @@ export const messages = pgTable(
     email: text("email"),
     services: text("services").array().notNull().default([]),
     message: text("message"),
+    /** "contact_form" or "chat" (MESSAGE_SOURCES in lib/validation.ts) */
     source: text("source").notNull().default("contact_form"),
     status: messageStatus("status").notNull().default("new"),
     /** Whether the notification email to the team went out through Resend. */

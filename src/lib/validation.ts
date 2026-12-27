@@ -15,6 +15,9 @@ export const SERVICE_KEYS = [
 
 const trimmed = (max: number) => z.string().trim().max(max);
 
+/** Where an enquiry was written. Stored in messages.source. */
+export const MESSAGE_SOURCES = ["contact_form", "chat"] as const;
+
 /** Body of POST /api/contact. Needs a phone/WhatsApp number or an email address (or both). */
 export const contactSchema = z
   .object({
@@ -37,6 +40,7 @@ export const contactSchema = z
       .optional()
       .default([]),
     message: trimmed(4000).optional().default(""),
+    source: z.enum(MESSAGE_SOURCES).optional().default("contact_form"),
     /** Honeypot: real people never fill this in. */
     website: z.string().optional().default(""),
   })

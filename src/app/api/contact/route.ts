@@ -10,7 +10,7 @@ const MAX_PER_WINDOW = 5;
 
 /**
  * POST /api/contact
- * Validates the contact form, saves it to the `messages` table and emails the
+ * Validates an enquiry from the contact form or the chat assistant, saves it to the `messages` table and emails the
  * team through Resend (plus a thank-you email to the sender if they gave one).
  */
 export async function POST(request: Request) {
@@ -41,6 +41,7 @@ export async function POST(request: Request) {
     email: data.email || null,
     services: data.services,
     message: data.message || null,
+    source: data.source,
   };
 
   let savedId: string | null = null;
